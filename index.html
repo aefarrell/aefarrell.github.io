@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.27">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>A Chemical Engineer’s Notebook</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -35,19 +41,19 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-4d9afe2b8d18ee9fa5d0d57b5ed4214d.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-a74e2cdc3b80062cae06dc0c30a79fd5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-451e46ac69b7dce1f7bf1afa5bdb676d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-a74e2cdc3b80062cae06dc0c30a79fd5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-2372e3bb5fd62923e6b89254dbea901c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-99f907a0470df9fad68dc9434d68c00c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-2372e3bb5fd62923e6b89254dbea901c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -98,17 +104,11 @@ ul.task-list li input[type="checkbox"] {
       window['quarto-listing-loaded']();
     }
   });
-
-  window.addEventListener('hashchange',() => {
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  })
   </script>
 <script type="text/javascript" src="https://platform-api.sharethis.com/js/sharethis.js#property=6aa5a22746655ee67163fe9c&amp;product=sop" async="async"></script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -140,10 +140,12 @@ window.Quarto = {
 <link rel="stylesheet" href="styles.css">
 <link rel="alternate" type="application/rss+xml" title="A Chemical Engineer's Notebook" href="index.xml" data-external="1"><meta property="og:title" content="– A Chemical Engineer’s Notebook">
 <meta property="og:image" content="https://aefarrell.github.io/posts/engineering_a_cup_of_coffee_part-3/nathan-dumlao-l59fmhtprIE-unsplash.jpg">
-<meta property="og:site_name" content="A Chemical Engineer's Notebook">
+<meta property="og:site_name" content="A Chemical Engineer’s Notebook">
+<meta property="og:image:height" content="284">
+<meta property="og:image:width" content="284">
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -166,6 +168,7 @@ window.Quarto = {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -195,13 +198,19 @@ window.Quarto = {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -295,6 +304,7 @@ window.Quarto = {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -309,15 +319,14 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top quarto-banner">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">A Chemical Engineer’s Notebook</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -352,8 +361,9 @@ window.Quarto = {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -365,7 +375,7 @@ window.Quarto = {
         
     <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(38)</span></div><div class="category" data-category="YWlyJTIwcXVhbGl0eQ==">air quality <span class="quarto-category-count">(4)</span></div><div class="category" data-category="YXRtb3R1YmU=">atmotube <span class="quarto-category-count">(2)</span></div><div class="category" data-category="Ymxvd2Rvd24=">blowdown <span class="quarto-category-count">(3)</span></div><div class="category" data-category="Ym93bGluZw==">bowling <span class="quarto-category-count">(1)</span></div><div class="category" data-category="QnJpdHRlci1NY1F1YWlkJTIwbW9kZWw=">Britter-McQuaid model <span class="quarto-category-count">(2)</span></div><div class="category" data-category="YnVpbGRpbmclMjBpbmZpbHRyYXRpb24=">building infiltration <span class="quarto-category-count">(3)</span></div><div class="category" data-category="Y2hlbWljYWwlMjByZWxlYXNlcw==">chemical releases <span class="quarto-category-count">(3)</span></div><div class="category" data-category="Y29mZmVl">coffee <span class="quarto-category-count">(3)</span></div><div class="category" data-category="Y29tcHJlc3NpYmxlJTIwZmxvdw==">compressible flow <span class="quarto-category-count">(7)</span></div><div class="category" data-category="Y29vbGluZyUyMHRvd2Vycw==">cooling towers <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZGlzcGVyc2lvbiUyMG1vZGVsbGluZw==">dispersion modelling <span class="quarto-category-count">(17)</span></div><div class="category" data-category="ZHJvcGxldCUyMHNpemUlMjBkaXN0cmlidXRpb25z">droplet size distributions <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZHluYW1pY2FsJTIwc3lzdGVtcw==">dynamical systems <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZWxlY3Rpb25z">elections <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZXF1YXRpb25zJTIwb2YlMjBzdGF0ZQ==">equations of state <span class="quarto-category-count">(2)</span></div><div class="category" data-category="RXJtYWslMjBtb2RlbA==">Ermak model <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZXhwbG9zaXZlJTIwbWFzcw==">explosive mass <span class="quarto-category-count">(3)</span></div><div class="category" data-category="Z2F1c3NpYW4lMjBtb2RlbA==">gaussian model <span class="quarto-category-count">(8)</span></div><div class="category" data-category="aGF6YXJkJTIwc2NyZWVuaW5n">hazard screening <span class="quarto-category-count">(5)</span></div><div class="category" data-category="aHlkcm9nZW4=">hydrogen <span class="quarto-category-count">(4)</span></div><div class="category" data-category="aW50ZWdyYWwlMjBwbHVtZSUyMG1vZGVscw==">integral plume models <span class="quarto-category-count">(3)</span></div><div class="category" data-category="anVsaWE=">julia <span class="quarto-category-count">(34)</span></div><div class="category" data-category="bWFzcyUyMHRyYW5zZmVy">mass transfer <span class="quarto-category-count">(3)</span></div><div class="category" data-category="T29tcyUyMG1vZGVs">Ooms model <span class="quarto-category-count">(2)</span></div><div class="category" data-category="UGFsYXp6aSUyMG1vZGVs">Palazzi model <span class="quarto-category-count">(3)</span></div><div class="category" data-category="cGxhc3RpYw==">plastic <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cG9sbGVu">pollen <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cHJlc3N1cmUlMjByZWxpZWY=">pressure relief <span class="quarto-category-count">(2)</span></div><div class="category" data-category="cHl0aG9u">python <span class="quarto-category-count">(3)</span></div><div class="category" data-category="dHVyYnVsZW50JTIwamV0cw==">turbulent jets <span class="quarto-category-count">(3)</span></div></div></div>
 <!-- main -->
-<main class="content quarto-banner-title-block column-page-left" id="quarto-document-content">
+<main class="content quarto-banner-title-block column-page-left" id="quarto-document-content" tabindex="-1">
 
 
 
@@ -377,25 +387,24 @@ window.Quarto = {
 
 <div class="quarto-listing quarto-listing-container-default" id="listing-listing">
 <div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-categories="anVsaWElMkNjb2ZmZWUlMkNtYXNzJTIwdHJhbnNmZXI=" data-listing-date-sort="1789797600000" data-listing-file-modified-sort="1790132623669" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="33" data-listing-word-count-sort="6428">
-<div class="thumbnail"><a href="./posts/engineering_a_cup_of_coffee_part-3/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="0" data-categories="anVsaWElMkNjb2ZmZWUlMkNtYXNzJTIwdHJhbnNmZXI=" data-listing-date-sort="1789797600000" data-listing-file-modified-sort="1790132623000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="33" data-listing-word-count-sort="6428">
+<div class="thumbnail"><a href="./posts/engineering_a_cup_of_coffee_part-3/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./posts/engineering_a_cup_of_coffee_part-3/nathan-dumlao-l59fmhtprIE-unsplash.jpg" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/engineering_a_cup_of_coffee_part-3/index.html" class="no-external">Engineering a Cup of Coffee Part Three: Boundary Conditions</a>
+<a href="./posts/engineering_a_cup_of_coffee_part-3/index.html" class="no-external-icon">Engineering a Cup of Coffee Part Three: Boundary Conditions</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/engineering_a_cup_of_coffee_part-3/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./posts/engineering_a_cup_of_coffee_part-3/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/engineering_a_cup_of_coffee_part-3/index.html" class="no-external-icon">
 <p>Different approaches to espresso bed extraction modelling.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/engineering_a_cup_of_coffee_part-3/index.html" class="no-external">
+<a href="./posts/engineering_a_cup_of_coffee_part-3/index.html" class="no-external-icon">
 <div class="listing-date">
 Sep 19, 2026
 </div>
@@ -406,25 +415,24 @@ Allan Farrell
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="1" data-categories="anVsaWElMkNjb29saW5nJTIwdG93ZXJzJTJDZHJvcGxldCUyMHNpemUlMjBkaXN0cmlidXRpb25z" data-listing-date-sort="1785045600000" data-listing-file-modified-sort="1789837161646" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="18" data-listing-word-count-sort="3487">
-<div class="thumbnail"><a href="./posts/cooling_tower_plumes/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="1" data-categories="anVsaWElMkNjb29saW5nJTIwdG93ZXJzJTJDZHJvcGxldCUyMHNpemUlMjBkaXN0cmlidXRpb25z" data-listing-date-sort="1785045600000" data-listing-file-modified-sort="1789837161000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="18" data-listing-word-count-sort="3487">
+<div class="thumbnail"><a href="./posts/cooling_tower_plumes/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./posts/cooling_tower_plumes/cooling-tower-mist-eliminator-model.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/cooling_tower_plumes/index.html" class="no-external">Adventures in Interpolating Cooling Tower Plumes</a>
+<a href="./posts/cooling_tower_plumes/index.html" class="no-external-icon">Adventures in Interpolating Cooling Tower Plumes</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/cooling_tower_plumes/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./posts/cooling_tower_plumes/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/cooling_tower_plumes/index.html" class="no-external-icon">
 <p>Thinking about different approaches to estimating the droplet size distribution of cooling tower plumes.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/cooling_tower_plumes/index.html" class="no-external">
+<a href="./posts/cooling_tower_plumes/index.html" class="no-external-icon">
 <div class="listing-date">
 Jul 26, 2026
 </div>
@@ -435,25 +443,24 @@ Allan Farrell
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="2" data-categories="anVsaWElMkNkaXNwZXJzaW9uJTIwbW9kZWxsaW5nJTJDaW50ZWdyYWwlMjBwbHVtZSUyMG1vZGVscyUyQ09vbXMlMjBtb2RlbA==" data-listing-date-sort="1782540000000" data-listing-file-modified-sort="1790382563136" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="13" data-listing-word-count-sort="2498">
-<div class="thumbnail"><a href="./posts/ooms_1974/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="2" data-categories="anVsaWElMkNkaXNwZXJzaW9uJTIwbW9kZWxsaW5nJTJDaW50ZWdyYWwlMjBwbHVtZSUyMG1vZGVscyUyQ09vbXMlMjBtb2RlbA==" data-listing-date-sort="1782540000000" data-listing-file-modified-sort="1790382563000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="13" data-listing-word-count-sort="2498">
+<div class="thumbnail"><a href="./posts/ooms_1974/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./posts/ooms_plume_model/plume_sketch.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/ooms_1974/index.html" class="no-external">The Ooms Plume Dispersion Model - Part 2</a>
+<a href="./posts/ooms_1974/index.html" class="no-external-icon">The Ooms Plume Dispersion Model - Part 2</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/ooms_1974/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./posts/ooms_1974/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/ooms_1974/index.html" class="no-external-icon">
 <p>A quick implementation of the second major version of the Ooms plume dispersion model.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/ooms_1974/index.html" class="no-external">
+<a href="./posts/ooms_1974/index.html" class="no-external-icon">
 <div class="listing-date">
 Jun 27, 2026
 </div>
@@ -464,25 +471,24 @@ Allan Farrell
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="3" data-categories="anVsaWElMkNoeWRyb2dlbg==" data-listing-date-sort="1778133600000" data-listing-file-modified-sort="1789837162040" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="12" data-listing-word-count-sort="2351">
-<div class="thumbnail"><a href="./posts/hydrogen_compression/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="3" data-categories="anVsaWElMkNoeWRyb2dlbg==" data-listing-date-sort="1778133600000" data-listing-file-modified-sort="1789837162000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="12" data-listing-word-count-sort="2351">
+<div class="thumbnail"><a href="./posts/hydrogen_compression/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./posts/hydrogen_compression/compressor.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/hydrogen_compression/index.html" class="no-external">Delivering Hydrogen Fuel Gas</a>
+<a href="./posts/hydrogen_compression/index.html" class="no-external-icon">Delivering Hydrogen Fuel Gas</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/hydrogen_compression/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./posts/hydrogen_compression/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/hydrogen_compression/index.html" class="no-external-icon">
 <p>Thinking about hydrogen as a utility fuel gas by way of the relative compression costs.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/hydrogen_compression/index.html" class="no-external">
+<a href="./posts/hydrogen_compression/index.html" class="no-external-icon">
 <div class="listing-date">
 May 7, 2026
 </div>
@@ -493,25 +499,24 @@ Allan Farrell
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="4" data-categories="anVsaWElMkNkaXNwZXJzaW9uJTIwbW9kZWxsaW5nJTJDZXhwbG9zaXZlJTIwbWFzcyUyQ2dhdXNzaWFuJTIwbW9kZWw=" data-listing-date-sort="1771743600000" data-listing-file-modified-sort="1792184347689" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="18" data-listing-word-count-sort="3568">
-<div class="thumbnail"><a href="./posts/gaussian_explosive_mass/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="4" data-categories="anVsaWElMkNkaXNwZXJzaW9uJTIwbW9kZWxsaW5nJTJDZXhwbG9zaXZlJTIwbWFzcyUyQ2dhdXNzaWFuJTIwbW9kZWw=" data-listing-date-sort="1771743600000" data-listing-file-modified-sort="1792184347000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="18" data-listing-word-count-sort="3568">
+<div class="thumbnail"><a href="./posts/gaussian_explosive_mass/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./posts/gaussian_explosive_mass/plume.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/gaussian_explosive_mass/index.html" class="no-external">The Masses of Clouds</a>
+<a href="./posts/gaussian_explosive_mass/index.html" class="no-external-icon">The Masses of Clouds</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/gaussian_explosive_mass/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./posts/gaussian_explosive_mass/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/gaussian_explosive_mass/index.html" class="no-external-icon">
 <p>Calculating the mass of a Gaussian plume.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/gaussian_explosive_mass/index.html" class="no-external">
+<a href="./posts/gaussian_explosive_mass/index.html" class="no-external-icon">
 <div class="listing-date">
 Feb 22, 2026
 </div>
@@ -522,25 +527,24 @@ Allan Farrell
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="5" data-categories="anVsaWElMkNibG93ZG93biUyQ2Rpc3BlcnNpb24lMjBtb2RlbGxpbmclMkNnYXVzc2lhbiUyMG1vZGVsJTJDUGFsYXp6aSUyMG1vZGVs" data-listing-date-sort="1766473200000" data-listing-file-modified-sort="1790382814534" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="10" data-listing-word-count-sort="1990">
-<div class="thumbnail"><a href="./posts/vessel_blowdown_dispersion/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="5" data-categories="anVsaWElMkNibG93ZG93biUyQ2Rpc3BlcnNpb24lMjBtb2RlbGxpbmclMkNnYXVzc2lhbiUyMG1vZGVsJTJDUGFsYXp6aSUyMG1vZGVs" data-listing-date-sort="1766473200000" data-listing-file-modified-sort="1790382814000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="10" data-listing-word-count-sort="1990">
+<div class="thumbnail"><a href="./posts/vessel_blowdown_dispersion/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./posts/vessel_blowdown_dispersion/dispersion.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/vessel_blowdown_dispersion/index.html" class="no-external">Vessel Blowdown and Dispersion</a>
+<a href="./posts/vessel_blowdown_dispersion/index.html" class="no-external-icon">Vessel Blowdown and Dispersion</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/vessel_blowdown_dispersion/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./posts/vessel_blowdown_dispersion/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/vessel_blowdown_dispersion/index.html" class="no-external-icon">
 <p>Considering the Gaussian dispersion of an isothermal blowdown case.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/vessel_blowdown_dispersion/index.html" class="no-external">
+<a href="./posts/vessel_blowdown_dispersion/index.html" class="no-external-icon">
 <div class="listing-date">
 Dec 23, 2025
 </div>
@@ -551,25 +555,24 @@ Allan Farrell
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="6" data-categories="anVsaWElMkNkaXNwZXJzaW9uJTIwbW9kZWxsaW5nJTJDaW50ZWdyYWwlMjBwbHVtZSUyMG1vZGVscyUyQ09vbXMlMjBtb2RlbA==" data-listing-date-sort="1749967200000" data-listing-file-modified-sort="1790382558662" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="38" data-listing-word-count-sort="7493">
-<div class="thumbnail"><a href="./posts/ooms_plume_model/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="6" data-categories="anVsaWElMkNkaXNwZXJzaW9uJTIwbW9kZWxsaW5nJTJDaW50ZWdyYWwlMjBwbHVtZSUyMG1vZGVscyUyQ09vbXMlMjBtb2RlbA==" data-listing-date-sort="1749967200000" data-listing-file-modified-sort="1790382558000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="38" data-listing-word-count-sort="7493">
+<div class="thumbnail"><a href="./posts/ooms_plume_model/index.html" class="no-external-icon">
 
 <img loading="lazy" data-src="./posts/ooms_plume_model/plume_sketch.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/ooms_plume_model/index.html" class="no-external">The Ooms Plume Model</a>
+<a href="./posts/ooms_plume_model/index.html" class="no-external-icon">The Ooms Plume Model</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/ooms_plume_model/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./posts/ooms_plume_model/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/ooms_plume_model/index.html" class="no-external-icon">
 <p>An integral plume model for buoyant plumes.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/ooms_plume_model/index.html" class="no-external">
+<a href="./posts/ooms_plume_model/index.html" class="no-external-icon">
 <div class="listing-date">
 Jun 15, 2025
 </div>
@@ -580,25 +583,24 @@ Allan Farrell
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="7" data-categories="cHl0aG9uJTJDYWlyJTIwcXVhbGl0eSUyQ2F0bW90dWJl" data-listing-date-sort="1747634400000" data-listing-file-modified-sort="1789837161603" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="15" data-listing-word-count-sort="2898">
-<div class="thumbnail"><a href="./posts/atmotube_data_logging/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="7" data-categories="cHl0aG9uJTJDYWlyJTIwcXVhbGl0eSUyQ2F0bW90dWJl" data-listing-date-sort="1747634400000" data-listing-file-modified-sort="1789837161000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="15" data-listing-word-count-sort="2898">
+<div class="thumbnail"><a href="./posts/atmotube_data_logging/index.html" class="no-external-icon">
 
-<p class="card-img-top"><img data-src="posts/atmotube_data_logging/index_files/figure-html/fig-1-output-1.png"  class="thumbnail-image card-img"/></p>
+<p class="card-img-top"><img loading='lazy' data-src="posts/atmotube_data_logging/index_files/figure-html/fig-1-output-1.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/atmotube_data_logging/index.html" class="no-external">Logging data from an Atmotube PRO over Bluetooth</a>
+<a href="./posts/atmotube_data_logging/index.html" class="no-external-icon">Logging data from an Atmotube PRO over Bluetooth</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/atmotube_data_logging/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./posts/atmotube_data_logging/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/atmotube_data_logging/index.html" class="no-external-icon">
 <p>Having fun with data logging.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/atmotube_data_logging/index.html" class="no-external">
+<a href="./posts/atmotube_data_logging/index.html" class="no-external-icon">
 <div class="listing-date">
 May 19, 2025
 </div>
@@ -609,25 +611,24 @@ Allan Farrell
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="8" data-categories="anVsaWElMkNkaXNwZXJzaW9uJTIwbW9kZWxsaW5nJTJDcG9sbGVuJTJDRXJtYWslMjBtb2RlbA==" data-listing-date-sort="1746856800000" data-listing-file-modified-sort="1790382487334" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="26" data-listing-word-count-sort="5023">
-<div class="thumbnail"><a href="./posts/pollen_dispersion/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="8" data-categories="anVsaWElMkNkaXNwZXJzaW9uJTIwbW9kZWxsaW5nJTJDcG9sbGVuJTJDRXJtYWslMjBtb2RlbA==" data-listing-date-sort="1746856800000" data-listing-file-modified-sort="1790382487000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="26" data-listing-word-count-sort="5023">
+<div class="thumbnail"><a href="./posts/pollen_dispersion/index.html" class="no-external-icon">
 
-<p class="card-img-top"><img data-src="posts/pollen_dispersion/figure-1.png"  class="thumbnail-image card-img"/></p>
+<p class="card-img-top"><img loading='lazy' data-src="posts/pollen_dispersion/figure-1.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/pollen_dispersion/index.html" class="no-external">Mapping Pollen Dispersion</a>
+<a href="./posts/pollen_dispersion/index.html" class="no-external-icon">Mapping Pollen Dispersion</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/pollen_dispersion/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./posts/pollen_dispersion/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/pollen_dispersion/index.html" class="no-external-icon">
 <p>Calculating how far the wind blows.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/pollen_dispersion/index.html" class="no-external">
+<a href="./posts/pollen_dispersion/index.html" class="no-external-icon">
 <div class="listing-date">
 May 10, 2025
 </div>
@@ -638,25 +639,24 @@ Allan Farrell
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="9" data-categories="anVsaWElMkNjb21wcmVzc2libGUlMjBmbG93JTJDYmxvd2Rvd24lMkNlcXVhdGlvbnMlMjBvZiUyMHN0YXRl" data-listing-date-sort="1742364000000" data-listing-file-modified-sort="1789837162107" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="29" data-listing-word-count-sort="5757">
-<div class="thumbnail"><a href="./posts/vessel_blowdown_real_gases/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="9" data-categories="anVsaWElMkNjb21wcmVzc2libGUlMjBmbG93JTJDYmxvd2Rvd24lMkNlcXVhdGlvbnMlMjBvZiUyMHN0YXRl" data-listing-date-sort="1742364000000" data-listing-file-modified-sort="1789837162000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="29" data-listing-word-count-sort="5757">
+<div class="thumbnail"><a href="./posts/vessel_blowdown_real_gases/index.html" class="no-external-icon">
 
-<p class="card-img-top"><img data-src="posts/vessel_blowdown_real_gases/figure-1.svg"  class="thumbnail-image card-img"/></p>
+<p class="card-img-top"><img loading='lazy' data-src="posts/vessel_blowdown_real_gases/figure-1.svg"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/vessel_blowdown_real_gases/index.html" class="no-external">Vessel Blowdown - Real Gases</a>
+<a href="./posts/vessel_blowdown_real_gases/index.html" class="no-external-icon">Vessel Blowdown - Real Gases</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/vessel_blowdown_real_gases/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./posts/vessel_blowdown_real_gases/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/vessel_blowdown_real_gases/index.html" class="no-external-icon">
 <p>Modelling vessel blowdowns using equations of state.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/vessel_blowdown_real_gases/index.html" class="no-external">
+<a href="./posts/vessel_blowdown_real_gases/index.html" class="no-external-icon">
 <div class="listing-date">
 Mar 19, 2025
 </div>
@@ -667,25 +667,24 @@ Allan Farrell
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="10" data-categories="anVsaWElMkNjb21wcmVzc2libGUlMjBmbG93JTJDYmxvd2Rvd24=" data-listing-date-sort="1737702000000" data-listing-file-modified-sort="1789837162107" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="25" data-listing-word-count-sort="4868">
-<div class="thumbnail"><a href="./posts/vessel_blowdown_ideal_gases/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="10" data-categories="anVsaWElMkNjb21wcmVzc2libGUlMjBmbG93JTJDYmxvd2Rvd24=" data-listing-date-sort="1737702000000" data-listing-file-modified-sort="1789837162000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="25" data-listing-word-count-sort="4868">
+<div class="thumbnail"><a href="./posts/vessel_blowdown_ideal_gases/index.html" class="no-external-icon">
 
-<p class="card-img-top"><img data-src="posts/vessel_blowdown_ideal_gases/pressure_relief.png"  class="thumbnail-image card-img"/></p>
+<p class="card-img-top"><img loading='lazy' data-src="posts/vessel_blowdown_ideal_gases/pressure_relief.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/vessel_blowdown_ideal_gases/index.html" class="no-external">Vessel Blowdown - Ideal Gases</a>
+<a href="./posts/vessel_blowdown_ideal_gases/index.html" class="no-external-icon">Vessel Blowdown - Ideal Gases</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/vessel_blowdown_ideal_gases/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./posts/vessel_blowdown_ideal_gases/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/vessel_blowdown_ideal_gases/index.html" class="no-external-icon">
 <p>Evaluating approaches to ideal gas blowdowns.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/vessel_blowdown_ideal_gases/index.html" class="no-external">
+<a href="./posts/vessel_blowdown_ideal_gases/index.html" class="no-external-icon">
 <div class="listing-date">
 Jan 24, 2025
 </div>
@@ -696,25 +695,24 @@ Allan Farrell
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="11" data-categories="anVsaWElMkNwcmVzc3VyZSUyMHJlbGllZiUyQ2NvbXByZXNzaWJsZSUyMGZsb3clMkNlcXVhdGlvbnMlMjBvZiUyMHN0YXRl" data-listing-date-sort="1730095200000" data-listing-file-modified-sort="1789577430702" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="20" data-listing-word-count-sort="3818">
-<div class="thumbnail"><a href="./posts/relief_valve_sizing/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="11" data-categories="anVsaWElMkNwcmVzc3VyZSUyMHJlbGllZiUyQ2NvbXByZXNzaWJsZSUyMGZsb3clMkNlcXVhdGlvbnMlMjBvZiUyMHN0YXRl" data-listing-date-sort="1730095200000" data-listing-file-modified-sort="1789577430000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="20" data-listing-word-count-sort="3818">
+<div class="thumbnail"><a href="./posts/relief_valve_sizing/index.html" class="no-external-icon">
 
-<p class="card-img-top"><img data-src="posts/relief_valve_sizing/pressure_relief.png"  class="thumbnail-image card-img"/></p>
+<p class="card-img-top"><img loading='lazy' data-src="posts/relief_valve_sizing/pressure_relief.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/relief_valve_sizing/index.html" class="no-external">Relief Valve Sizing with Real Gases</a>
+<a href="./posts/relief_valve_sizing/index.html" class="no-external-icon">Relief Valve Sizing with Real Gases</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/relief_valve_sizing/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./posts/relief_valve_sizing/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/relief_valve_sizing/index.html" class="no-external-icon">
 <p>Compressible orifice flow calculations using equations of state.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/relief_valve_sizing/index.html" class="no-external">
+<a href="./posts/relief_valve_sizing/index.html" class="no-external-icon">
 <div class="listing-date">
 Oct 28, 2024
 </div>
@@ -725,25 +723,24 @@ Allan Farrell
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="12" data-categories="cHl0aG9uJTJDaHlkcm9nZW4lMkNkaXNwZXJzaW9uJTIwbW9kZWxsaW5nJTJDaW50ZWdyYWwlMjBwbHVtZSUyMG1vZGVscw==" data-listing-date-sort="1726984800000" data-listing-file-modified-sort="1790382670748" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="14" data-listing-word-count-sort="2689">
-<div class="thumbnail"><a href="./posts/hydrogen_release_modeling/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="12" data-categories="cHl0aG9uJTJDaHlkcm9nZW4lMkNkaXNwZXJzaW9uJTIwbW9kZWxsaW5nJTJDaW50ZWdyYWwlMjBwbHVtZSUyMG1vZGVscw==" data-listing-date-sort="1726984800000" data-listing-file-modified-sort="1790382670000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="14" data-listing-word-count-sort="2689">
+<div class="thumbnail"><a href="./posts/hydrogen_release_modeling/index.html" class="no-external-icon">
 
-<p class="card-img-top"><img data-src="posts/hydrogen_release_modeling/index_files/figure-html/ebac05ea-0df1-4764-b815-386f44a1c0eb-1-c367c681-01ca-4ac5-8c70-69cffef33ac3.png"  class="thumbnail-image card-img"/></p>
+<p class="card-img-top"><img loading='lazy' data-src="posts/hydrogen_release_modeling/index_files/figure-html/ebac05ea-0df1-4764-b815-386f44a1c0eb-1-c367c681-01ca-4ac5-8c70-69cffef33ac3.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/hydrogen_release_modeling/index.html" class="no-external">Modelling Hydrogen Releases Using HyRAM+</a>
+<a href="./posts/hydrogen_release_modeling/index.html" class="no-external-icon">Modelling Hydrogen Releases Using HyRAM+</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/hydrogen_release_modeling/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./posts/hydrogen_release_modeling/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/hydrogen_release_modeling/index.html" class="no-external-icon">
 <p>Hydrogen plume modelling and indoor accumulation.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/hydrogen_release_modeling/index.html" class="no-external">
+<a href="./posts/hydrogen_release_modeling/index.html" class="no-external-icon">
 <div class="listing-date">
 Sep 22, 2024
 </div>
@@ -754,25 +751,24 @@ Allan Farrell
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="13" data-categories="cGxhc3RpYw==" data-listing-date-sort="1720936800000" data-listing-file-modified-sort="1789837162059" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1694">
-<div class="thumbnail"><a href="./posts/plastics-recycling-microplastics/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="13" data-categories="cGxhc3RpYw==" data-listing-date-sort="1720936800000" data-listing-file-modified-sort="1789837162000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1694">
+<div class="thumbnail"><a href="./posts/plastics-recycling-microplastics/index.html" class="no-external-icon">
 
 <img loading="lazy" data-src="./posts/plastics-recycling-microplastics/thumbnail.jpg" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/plastics-recycling-microplastics/index.html" class="no-external">Plastics Recycling and Microplastics</a>
+<a href="./posts/plastics-recycling-microplastics/index.html" class="no-external-icon">Plastics Recycling and Microplastics</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/plastics-recycling-microplastics/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./posts/plastics-recycling-microplastics/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/plastics-recycling-microplastics/index.html" class="no-external-icon">
 <p>Is plastic recycling a huge source of microplastics?</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/plastics-recycling-microplastics/index.html" class="no-external">
+<a href="./posts/plastics-recycling-microplastics/index.html" class="no-external-icon">
 <div class="listing-date">
 Jul 14, 2024
 </div>
@@ -783,25 +779,24 @@ Allan Farrell
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="14" data-categories="anVsaWElMkNjb2ZmZWUlMkNtYXNzJTIwdHJhbnNmZXI=" data-listing-date-sort="1711173600000" data-listing-file-modified-sort="1789837162006" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="47" data-listing-word-count-sort="9239">
-<div class="thumbnail"><a href="./posts/engineering_a_cup_of_coffee_part-2/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="14" data-categories="anVsaWElMkNjb2ZmZWUlMkNtYXNzJTIwdHJhbnNmZXI=" data-listing-date-sort="1711173600000" data-listing-file-modified-sort="1789837162000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="47" data-listing-word-count-sort="9239">
+<div class="thumbnail"><a href="./posts/engineering_a_cup_of_coffee_part-2/index.html" class="no-external-icon">
 
 <img loading="lazy" data-src="./posts/engineering_a_cup_of_coffee_part-2/fig-1-model.svg" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/engineering_a_cup_of_coffee_part-2/index.html" class="no-external">Engineering a Cup of Coffee Part Two: Espresso</a>
+<a href="./posts/engineering_a_cup_of_coffee_part-2/index.html" class="no-external-icon">Engineering a Cup of Coffee Part Two: Espresso</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/engineering_a_cup_of_coffee_part-2/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./posts/engineering_a_cup_of_coffee_part-2/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/engineering_a_cup_of_coffee_part-2/index.html" class="no-external-icon">
 <p>Modelling espresso bed extraction.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/engineering_a_cup_of_coffee_part-2/index.html" class="no-external">
+<a href="./posts/engineering_a_cup_of_coffee_part-2/index.html" class="no-external-icon">
 <div class="listing-date">
 Mar 23, 2024
 </div>
@@ -812,25 +807,24 @@ Allan Farrell
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="15" data-categories="anVsaWElMkNoeWRyb2dlbiUyQ2NvbXByZXNzaWJsZSUyMGZsb3c=" data-listing-date-sort="1704265200000" data-listing-file-modified-sort="1789837162014" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="19" data-listing-word-count-sort="3609">
-<div class="thumbnail"><a href="./posts/fugitive-hydrogen/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="15" data-categories="anVsaWElMkNoeWRyb2dlbiUyQ2NvbXByZXNzaWJsZSUyMGZsb3c=" data-listing-date-sort="1704265200000" data-listing-file-modified-sort="1789837162000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="19" data-listing-word-count-sort="3609">
+<div class="thumbnail"><a href="./posts/fugitive-hydrogen/index.html" class="no-external-icon">
 
 <img loading="lazy" data-src="./posts/fugitive-hydrogen/output_29_0.svg" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/fugitive-hydrogen/index.html" class="no-external">Estimating the impact of fugitive emissions</a>
+<a href="./posts/fugitive-hydrogen/index.html" class="no-external-icon">Estimating the impact of fugitive emissions</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/fugitive-hydrogen/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./posts/fugitive-hydrogen/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/fugitive-hydrogen/index.html" class="no-external-icon">
 <p>Evaluating the zero emissions fuel.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/fugitive-hydrogen/index.html" class="no-external">
+<a href="./posts/fugitive-hydrogen/index.html" class="no-external-icon">
 <div class="listing-date">
 Jan 3, 2024
 </div>
@@ -841,25 +835,24 @@ Allan Farrell
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="16" data-categories="cHl0aG9uJTJDYm93bGluZw==" data-listing-date-sort="1700982000000" data-listing-file-modified-sort="1789837162042" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="15" data-listing-word-count-sort="2812">
-<div class="thumbnail"><a href="./posts/impossible_bowling/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="16" data-categories="cHl0aG9uJTJDYm93bGluZw==" data-listing-date-sort="1700982000000" data-listing-file-modified-sort="1789837162000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="15" data-listing-word-count-sort="2812">
+<div class="thumbnail"><a href="./posts/impossible_bowling/index.html" class="no-external-icon">
 
-<p class="card-img-top"><img data-src="posts/impossible_bowling/index_files/figure-html/5fe67f81-f378-4258-a005-1914e099b559-1-31ff655b-8ba9-40cd-a9af-7ff1538b1345.png"  class="thumbnail-image card-img"/></p>
+<p class="card-img-top"><img loading='lazy' data-src="posts/impossible_bowling/index_files/figure-html/5fe67f81-f378-4258-a005-1914e099b559-1-31ff655b-8ba9-40cd-a9af-7ff1538b1345.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/impossible_bowling/index.html" class="no-external">Impossible bowling</a>
+<a href="./posts/impossible_bowling/index.html" class="no-external-icon">Impossible bowling</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/impossible_bowling/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./posts/impossible_bowling/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/impossible_bowling/index.html" class="no-external-icon">
 <p>Looking for impossible bowling games.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/impossible_bowling/index.html" class="no-external">
+<a href="./posts/impossible_bowling/index.html" class="no-external-icon">
 <div class="listing-date">
 Nov 26, 2023
 </div>
@@ -870,25 +863,24 @@ Allan Farrell
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="17" data-categories="anVsaWElMkNkaXNwZXJzaW9uJTIwbW9kZWxsaW5nJTJDZ2F1c3NpYW4lMjBtb2RlbA==" data-listing-date-sort="1698645600000" data-listing-file-modified-sort="1790382500576" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1492">
-<div class="thumbnail"><a href="./posts/dispersion_parameter_sensitivity/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="17" data-categories="anVsaWElMkNkaXNwZXJzaW9uJTIwbW9kZWxsaW5nJTJDZ2F1c3NpYW4lMjBtb2RlbA==" data-listing-date-sort="1698645600000" data-listing-file-modified-sort="1790382500000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1492">
+<div class="thumbnail"><a href="./posts/dispersion_parameter_sensitivity/index.html" class="no-external-icon">
 
 <img loading="lazy" data-src="./posts/dispersion_parameter_sensitivity/output_35_0.svg" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/dispersion_parameter_sensitivity/index.html" class="no-external">Messing around with model parameters</a>
+<a href="./posts/dispersion_parameter_sensitivity/index.html" class="no-external-icon">Messing around with model parameters</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/dispersion_parameter_sensitivity/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./posts/dispersion_parameter_sensitivity/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/dispersion_parameter_sensitivity/index.html" class="no-external-icon">
 <p>The importance of choosing the right references.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/dispersion_parameter_sensitivity/index.html" class="no-external">
+<a href="./posts/dispersion_parameter_sensitivity/index.html" class="no-external-icon">
 <div class="listing-date">
 Oct 30, 2023
 </div>
@@ -899,25 +891,24 @@ Allan Farrell
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="18" data-categories="anVsaWElMkNjb2ZmZWUlMkNtYXNzJTIwdHJhbnNmZXI=" data-listing-date-sort="1694757600000" data-listing-file-modified-sort="1789866496131" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="24" data-listing-word-count-sort="4655">
-<div class="thumbnail"><a href="./posts/engineering_a_cup_of_coffee/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="18" data-categories="anVsaWElMkNjb2ZmZWUlMkNtYXNzJTIwdHJhbnNmZXI=" data-listing-date-sort="1694757600000" data-listing-file-modified-sort="1789866496000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="24" data-listing-word-count-sort="4655">
+<div class="thumbnail"><a href="./posts/engineering_a_cup_of_coffee/index.html" class="no-external-icon">
 
-<p class="card-img-top"><img data-src="posts/engineering_a_cup_of_coffee/index_files/figure-html/a91c6ec4-34c9-42a2-bac9-75a14350b5ff-2-9327befe-96ed-447f-af7d-8123218ce151.png"  class="thumbnail-image card-img"/></p>
+<p class="card-img-top"><img loading='lazy' data-src="posts/engineering_a_cup_of_coffee/index_files/figure-html/a91c6ec4-34c9-42a2-bac9-75a14350b5ff-2-9327befe-96ed-447f-af7d-8123218ce151.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/engineering_a_cup_of_coffee/index.html" class="no-external">Engineering a Cup of Coffee</a>
+<a href="./posts/engineering_a_cup_of_coffee/index.html" class="no-external-icon">Engineering a Cup of Coffee</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/engineering_a_cup_of_coffee/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./posts/engineering_a_cup_of_coffee/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/engineering_a_cup_of_coffee/index.html" class="no-external-icon">
 <p>Better coffee through chemical engineering.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/engineering_a_cup_of_coffee/index.html" class="no-external">
+<a href="./posts/engineering_a_cup_of_coffee/index.html" class="no-external-icon">
 <div class="listing-date">
 Sep 15, 2023
 </div>
@@ -928,25 +919,24 @@ Allan Farrell
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="19" data-categories="anVsaWElMkNhaXIlMjBxdWFsaXR5JTJDYXRtb3R1YmUlMkNidWlsZGluZyUyMGluZmlsdHJhdGlvbg==" data-listing-date-sort="1684735200000" data-listing-file-modified-sort="1789866718147" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1647">
-<div class="thumbnail"><a href="./posts/indoor_air_quality/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="19" data-categories="anVsaWElMkNhaXIlMjBxdWFsaXR5JTJDYXRtb3R1YmUlMkNidWlsZGluZyUyMGluZmlsdHJhdGlvbg==" data-listing-date-sort="1684735200000" data-listing-file-modified-sort="1789866718000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1647">
+<div class="thumbnail"><a href="./posts/indoor_air_quality/index.html" class="no-external-icon">
 
-<p class="card-img-top"><img data-src="posts/indoor_air_quality/index_files/figure-html/fig-time-series-output-1.svg"  class="thumbnail-image card-img"/></p>
+<p class="card-img-top"><img loading='lazy' data-src="posts/indoor_air_quality/index_files/figure-html/fig-time-series-output-1.svg"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/indoor_air_quality/index.html" class="no-external">Monitoring smoke infiltration</a>
+<a href="./posts/indoor_air_quality/index.html" class="no-external-icon">Monitoring smoke infiltration</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/indoor_air_quality/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./posts/indoor_air_quality/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/indoor_air_quality/index.html" class="no-external-icon">
 <p>Better indoor air quality through data.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/indoor_air_quality/index.html" class="no-external">
+<a href="./posts/indoor_air_quality/index.html" class="no-external-icon">
 <div class="listing-date">
 May 22, 2023
 </div>
@@ -957,25 +947,24 @@ Allan Farrell
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="20" data-categories="anVsaWElMkNkaXNwZXJzaW9uJTIwbW9kZWxsaW5nJTJDZXhwbG9zaXZlJTIwbWFzcyUyQ0JyaXR0ZXItTWNRdWFpZCUyMG1vZGVs" data-listing-date-sort="1678604400000" data-listing-file-modified-sort="1790382440669" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="16" data-listing-word-count-sort="3051">
-<div class="thumbnail"><a href="./posts/Britter-McQuaid/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="20" data-categories="anVsaWElMkNkaXNwZXJzaW9uJTIwbW9kZWxsaW5nJTJDZXhwbG9zaXZlJTIwbWFzcyUyQ0JyaXR0ZXItTWNRdWFpZCUyMG1vZGVs" data-listing-date-sort="1678604400000" data-listing-file-modified-sort="1790382440000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="16" data-listing-word-count-sort="3051">
+<div class="thumbnail"><a href="./posts/Britter-McQuaid/index.html" class="no-external-icon">
 
 <img loading="lazy" data-src="./posts/Britter-McQuaid/att1.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/Britter-McQuaid/index.html" class="no-external">Taking a second look at the Britter-McQuaid model</a>
+<a href="./posts/Britter-McQuaid/index.html" class="no-external-icon">Taking a second look at the Britter-McQuaid model</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/Britter-McQuaid/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./posts/Britter-McQuaid/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/Britter-McQuaid/index.html" class="no-external-icon">
 <p>Re-evaluating plume extents and determining the explosive mass</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/Britter-McQuaid/index.html" class="no-external">
+<a href="./posts/Britter-McQuaid/index.html" class="no-external-icon">
 <div class="listing-date">
 Mar 12, 2023
 </div>
@@ -986,25 +975,24 @@ Allan Farrell
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="21" data-categories="anVsaWElMkNkaXNwZXJzaW9uJTIwbW9kZWxsaW5nJTJDZ2F1c3NpYW4lMjBtb2RlbCUyQ1BhbGF6emklMjBtb2RlbA==" data-listing-date-sort="1673766000000" data-listing-file-modified-sort="1790382788461" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="10" data-listing-word-count-sort="1864">
-<div class="thumbnail"><a href="./posts/intpuff2_successive_approximations/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="21" data-categories="anVsaWElMkNkaXNwZXJzaW9uJTIwbW9kZWxsaW5nJTJDZ2F1c3NpYW4lMjBtb2RlbCUyQ1BhbGF6emklMjBtb2RlbA==" data-listing-date-sort="1673766000000" data-listing-file-modified-sort="1790382788000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="10" data-listing-word-count-sort="1864">
+<div class="thumbnail"><a href="./posts/intpuff2_successive_approximations/index.html" class="no-external-icon">
 
-<p class="card-img-top"><img data-src="posts/intpuff2_successive_approximations/index_files/figure-html/fig-disp-consts-output-1.svg"  class="thumbnail-image card-img"/></p>
+<p class="card-img-top"><img loading='lazy' data-src="posts/intpuff2_successive_approximations/index_files/figure-html/fig-disp-consts-output-1.svg"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/intpuff2_successive_approximations/index.html" class="no-external">Integrating a Gaussian puff - mistakes were made</a>
+<a href="./posts/intpuff2_successive_approximations/index.html" class="no-external-icon">Integrating a Gaussian puff - mistakes were made</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/intpuff2_successive_approximations/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./posts/intpuff2_successive_approximations/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/intpuff2_successive_approximations/index.html" class="no-external-icon">
 <p>Successive approximations to … an integrated gaussian puff model.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/intpuff2_successive_approximations/index.html" class="no-external">
+<a href="./posts/intpuff2_successive_approximations/index.html" class="no-external-icon">
 <div class="listing-date">
 Jan 15, 2023
 </div>
@@ -1015,25 +1003,24 @@ Allan Farrell
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="22" data-categories="anVsaWElMkNkeW5hbWljYWwlMjBzeXN0ZW1z" data-listing-date-sort="1671346800000" data-listing-file-modified-sort="1789866802271" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="17" data-listing-word-count-sort="3305">
-<div class="thumbnail"><a href="./posts/dynamic_mode_decomposition/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="22" data-categories="anVsaWElMkNkeW5hbWljYWwlMjBzeXN0ZW1z" data-listing-date-sort="1671346800000" data-listing-file-modified-sort="1789866802000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="17" data-listing-word-count-sort="3305">
+<div class="thumbnail"><a href="./posts/dynamic_mode_decomposition/index.html" class="no-external-icon">
 
 <img loading="lazy" data-src="./posts/dynamic_mode_decomposition/thumbnail.svg" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/dynamic_mode_decomposition/index.html" class="no-external">Dynamic Mode Decomposition</a>
+<a href="./posts/dynamic_mode_decomposition/index.html" class="no-external-icon">Dynamic Mode Decomposition</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/dynamic_mode_decomposition/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./posts/dynamic_mode_decomposition/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/dynamic_mode_decomposition/index.html" class="no-external-icon">
 <p>Dynamic mode decomposition of fluid flow problems.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/dynamic_mode_decomposition/index.html" class="no-external">
+<a href="./posts/dynamic_mode_decomposition/index.html" class="no-external-icon">
 <div class="listing-date">
 Dec 18, 2022
 </div>
@@ -1044,25 +1031,24 @@ Allan Farrell
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="23" data-categories="anVsaWElMkNoeWRyb2dlbiUyQ2NvbXByZXNzaWJsZSUyMGZsb3c=" data-listing-date-sort="1668063600000" data-listing-file-modified-sort="1789837162039" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="15" data-listing-word-count-sort="2922">
-<div class="thumbnail"><a href="./posts/hydrogen_blending/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="23" data-categories="anVsaWElMkNoeWRyb2dlbiUyQ2NvbXByZXNzaWJsZSUyMGZsb3c=" data-listing-date-sort="1668063600000" data-listing-file-modified-sort="1789837162000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="15" data-listing-word-count-sort="2922">
+<div class="thumbnail"><a href="./posts/hydrogen_blending/index.html" class="no-external-icon">
 
-<p class="card-img-top"><img data-src="posts/hydrogen_blending/index_files/figure-html/fig-hhv-output-1.svg"  class="thumbnail-image card-img"/></p>
+<p class="card-img-top"><img loading='lazy' data-src="posts/hydrogen_blending/index_files/figure-html/fig-hhv-output-1.svg"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/hydrogen_blending/index.html" class="no-external">Hydrogen Blending</a>
+<a href="./posts/hydrogen_blending/index.html" class="no-external-icon">Hydrogen Blending</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/hydrogen_blending/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./posts/hydrogen_blending/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/hydrogen_blending/index.html" class="no-external-icon">
 <p>Blending hydrogen into natural gas.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/hydrogen_blending/index.html" class="no-external">
+<a href="./posts/hydrogen_blending/index.html" class="no-external-icon">
 <div class="listing-date">
 Nov 10, 2022
 </div>
@@ -1073,25 +1059,24 @@ Allan Farrell
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="24" data-categories="anVsaWElMkNjb21wcmVzc2libGUlMjBmbG93" data-listing-date-sort="1663912800000" data-listing-file-modified-sort="1789866840038" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="17" data-listing-word-count-sort="3203">
-<div class="thumbnail"><a href="./posts/adiabatic-compressible-flow/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="24" data-categories="anVsaWElMkNjb21wcmVzc2libGUlMjBmbG93" data-listing-date-sort="1663912800000" data-listing-file-modified-sort="1789866840000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="17" data-listing-word-count-sort="3203">
+<div class="thumbnail"><a href="./posts/adiabatic-compressible-flow/index.html" class="no-external-icon">
 
-<p class="card-img-top"><img data-src="posts/adiabatic-compressible-flow/index_files/figure-html/a0003116-672c-4d67-b435-041a95ddaf7d-1-65179bdc-753b-4290-83bc-9d63116a1a57.png"  class="thumbnail-image card-img"/></p>
+<p class="card-img-top"><img loading='lazy' data-src="posts/adiabatic-compressible-flow/index_files/figure-html/a0003116-672c-4d67-b435-041a95ddaf7d-1-65179bdc-753b-4290-83bc-9d63116a1a57.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/adiabatic-compressible-flow/index.html" class="no-external">Adiabatic Compressible Flow in a Pipe</a>
+<a href="./posts/adiabatic-compressible-flow/index.html" class="no-external-icon">Adiabatic Compressible Flow in a Pipe</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/adiabatic-compressible-flow/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./posts/adiabatic-compressible-flow/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/adiabatic-compressible-flow/index.html" class="no-external-icon">
 <p>Evaluating different models of adiabatic pipe flow.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/adiabatic-compressible-flow/index.html" class="no-external">
+<a href="./posts/adiabatic-compressible-flow/index.html" class="no-external-icon">
 <div class="listing-date">
 Sep 23, 2022
 </div>
@@ -1102,25 +1087,24 @@ Allan Farrell
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="25" data-categories="anVsaWElMkNkaXNwZXJzaW9uJTIwbW9kZWxsaW5nJTJDZ2F1c3NpYW4lMjBtb2RlbCUyQ1BhbGF6emklMjBtb2RlbA==" data-listing-date-sort="1654840800000" data-listing-file-modified-sort="1790382794939" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1641">
-<div class="thumbnail"><a href="./posts/integrated_puff/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="25" data-categories="anVsaWElMkNkaXNwZXJzaW9uJTIwbW9kZWxsaW5nJTJDZ2F1c3NpYW4lMjBtb2RlbCUyQ1BhbGF6emklMjBtb2RlbA==" data-listing-date-sort="1654840800000" data-listing-file-modified-sort="1790382794000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1641">
+<div class="thumbnail"><a href="./posts/integrated_puff/index.html" class="no-external-icon">
 
 <img loading="lazy" data-src="./posts/integrated_puff/int_puff.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/integrated_puff/index.html" class="no-external">Between a puff and a plume</a>
+<a href="./posts/integrated_puff/index.html" class="no-external-icon">Between a puff and a plume</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/integrated_puff/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./posts/integrated_puff/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/integrated_puff/index.html" class="no-external-icon">
 <p>An integrated Gaussian puff model</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/integrated_puff/index.html" class="no-external">
+<a href="./posts/integrated_puff/index.html" class="no-external-icon">
 <div class="listing-date">
 Jun 10, 2022
 </div>
@@ -1131,25 +1115,24 @@ Allan Farrell
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="26" data-categories="anVsaWElMkNkaXNwZXJzaW9uJTIwbW9kZWxsaW5nJTJDdHVyYnVsZW50JTIwamV0cw==" data-listing-date-sort="1651989600000" data-listing-file-modified-sort="1789837162099" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="19" data-listing-word-count-sort="3744">
-<div class="thumbnail"><a href="./posts/turbulent_jet_notes_part_2/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="26" data-categories="anVsaWElMkNkaXNwZXJzaW9uJTIwbW9kZWxsaW5nJTJDdHVyYnVsZW50JTIwamV0cw==" data-listing-date-sort="1651989600000" data-listing-file-modified-sort="1789837162000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="19" data-listing-word-count-sort="3744">
+<div class="thumbnail"><a href="./posts/turbulent_jet_notes_part_2/index.html" class="no-external-icon">
 
 <img loading="lazy" data-src="./posts/turbulent_jet_notes_part_2/jet.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/turbulent_jet_notes_part_2/index.html" class="no-external">More on Turbulent Jets</a>
+<a href="./posts/turbulent_jet_notes_part_2/index.html" class="no-external-icon">More on Turbulent Jets</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/turbulent_jet_notes_part_2/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./posts/turbulent_jet_notes_part_2/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/turbulent_jet_notes_part_2/index.html" class="no-external-icon">
 <p>Calculating concentrations, temperatures, and flow rates.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/turbulent_jet_notes_part_2/index.html" class="no-external">
+<a href="./posts/turbulent_jet_notes_part_2/index.html" class="no-external-icon">
 <div class="listing-date">
 May 8, 2022
 </div>
@@ -1160,25 +1143,24 @@ Allan Farrell
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="27" data-categories="anVsaWElMkNkaXNwZXJzaW9uJTIwbW9kZWxsaW5nJTJDdHVyYnVsZW50JTIwamV0cw==" data-listing-date-sort="1649397600000" data-listing-file-modified-sort="1789866879132" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="24" data-listing-word-count-sort="4668">
-<div class="thumbnail"><a href="./posts/turbulent_jet_notes/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="27" data-categories="anVsaWElMkNkaXNwZXJzaW9uJTIwbW9kZWxsaW5nJTJDdHVyYnVsZW50JTIwamV0cw==" data-listing-date-sort="1649397600000" data-listing-file-modified-sort="1789866879000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="24" data-listing-word-count-sort="4668">
+<div class="thumbnail"><a href="./posts/turbulent_jet_notes/index.html" class="no-external-icon">
 
-<p class="card-img-top"><img data-src="posts/turbulent_jet_notes/index_files/figure-html/d167de8a-1b9e-4c1e-ae38-2302b5c77bd1-1-0dfb9ef0-987e-4c09-88c3-1c19b4216aaa.png"  class="thumbnail-image card-img"/></p>
+<p class="card-img-top"><img loading='lazy' data-src="posts/turbulent_jet_notes/index_files/figure-html/d167de8a-1b9e-4c1e-ae38-2302b5c77bd1-1-0dfb9ef0-987e-4c09-88c3-1c19b4216aaa.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/turbulent_jet_notes/index.html" class="no-external">Turbulent Jets</a>
+<a href="./posts/turbulent_jet_notes/index.html" class="no-external-icon">Turbulent Jets</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/turbulent_jet_notes/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./posts/turbulent_jet_notes/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/turbulent_jet_notes/index.html" class="no-external-icon">
 <p>Notes on turbulent jets and velocity profiles.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/turbulent_jet_notes/index.html" class="no-external">
+<a href="./posts/turbulent_jet_notes/index.html" class="no-external-icon">
 <div class="listing-date">
 Apr 8, 2022
 </div>
@@ -1189,25 +1171,24 @@ Allan Farrell
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="28" data-categories="anVsaWElMkNlbGVjdGlvbnM=" data-listing-date-sort="1632290400000" data-listing-file-modified-sort="1789866901143" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="712">
-<div class="thumbnail"><a href="./posts/federal_election/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="28" data-categories="anVsaWElMkNlbGVjdGlvbnM=" data-listing-date-sort="1632290400000" data-listing-file-modified-sort="1789866901000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="712">
+<div class="thumbnail"><a href="./posts/federal_election/index.html" class="no-external-icon">
 
-<p class="card-img-top"><img data-src="posts/federal_election/index_files/figure-html/fig-results-output-1.svg"  class="thumbnail-image card-img"/></p>
+<p class="card-img-top"><img loading='lazy' data-src="posts/federal_election/index_files/figure-html/fig-results-output-1.svg"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/federal_election/index.html" class="no-external">The 2021 Canadian Federal Election</a>
+<a href="./posts/federal_election/index.html" class="no-external-icon">The 2021 Canadian Federal Election</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/federal_election/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./posts/federal_election/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/federal_election/index.html" class="no-external-icon">
 <p>An analysis of how exceptionally little changed.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/federal_election/index.html" class="no-external">
+<a href="./posts/federal_election/index.html" class="no-external-icon">
 <div class="listing-date">
 Sep 22, 2021
 </div>
@@ -1218,25 +1199,24 @@ Allan Farrell
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="29" data-categories="anVsaWElMkNhaXIlMjBxdWFsaXR5" data-listing-date-sort="1626588000000" data-listing-file-modified-sort="1789866922728" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1169">
-<div class="thumbnail"><a href="./posts/smoke_days/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="29" data-categories="anVsaWElMkNhaXIlMjBxdWFsaXR5" data-listing-date-sort="1626588000000" data-listing-file-modified-sort="1789866922000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1169">
+<div class="thumbnail"><a href="./posts/smoke_days/index.html" class="no-external-icon">
 
-<p class="card-img-top"><img data-src="posts/smoke_days/index_files/figure-html/fig-duration-output-1.svg"  class="thumbnail-image card-img"/></p>
+<p class="card-img-top"><img loading='lazy' data-src="posts/smoke_days/index_files/figure-html/fig-duration-output-1.svg"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/smoke_days/index.html" class="no-external">Smoke Days</a>
+<a href="./posts/smoke_days/index.html" class="no-external-icon">Smoke Days</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/smoke_days/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./posts/smoke_days/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/smoke_days/index.html" class="no-external-icon">
 <p>Frequency of forest fire smoke events.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/smoke_days/index.html" class="no-external">
+<a href="./posts/smoke_days/index.html" class="no-external-icon">
 <div class="listing-date">
 Jul 18, 2021
 </div>
@@ -1247,25 +1227,24 @@ Allan Farrell
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="30" data-categories="anVsaWElMkNkaXNwZXJzaW9uJTIwbW9kZWxsaW5nJTJDYnVpbGRpbmclMjBpbmZpbHRyYXRpb24lMkNoYXphcmQlMjBzY3JlZW5pbmclMkNnYXVzc2lhbiUyMG1vZGVs" data-listing-date-sort="1624082400000" data-listing-file-modified-sort="1791001366699" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="21" data-listing-word-count-sort="4143">
-<div class="thumbnail"><a href="./posts/building_infiltration_2/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="30" data-categories="anVsaWElMkNkaXNwZXJzaW9uJTIwbW9kZWxsaW5nJTJDYnVpbGRpbmclMjBpbmZpbHRyYXRpb24lMkNoYXphcmQlMjBzY3JlZW5pbmclMkNnYXVzc2lhbiUyMG1vZGVs" data-listing-date-sort="1624082400000" data-listing-file-modified-sort="1791001366000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="21" data-listing-word-count-sort="4143">
+<div class="thumbnail"><a href="./posts/building_infiltration_2/index.html" class="no-external-icon">
 
 <img loading="lazy" data-src="./posts/building_infiltration_2/output_53_0.svg" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/building_infiltration_2/index.html" class="no-external">Building Infiltration Example – Chlorine Release</a>
+<a href="./posts/building_infiltration_2/index.html" class="no-external-icon">Building Infiltration Example – Chlorine Release</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/building_infiltration_2/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./posts/building_infiltration_2/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/building_infiltration_2/index.html" class="no-external-icon">
 <p>Single zone building infiltration model with an instantaneous release</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/building_infiltration_2/index.html" class="no-external">
+<a href="./posts/building_infiltration_2/index.html" class="no-external-icon">
 <div class="listing-date">
 Jun 19, 2021
 </div>
@@ -1276,25 +1255,24 @@ Allan Farrell
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="31" data-categories="anVsaWElMkNhaXIlMjBxdWFsaXR5JTJDYnVpbGRpbmclMjBpbmZpbHRyYXRpb24=" data-listing-date-sort="1621663200000" data-listing-file-modified-sort="1789837161636" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="16" data-listing-word-count-sort="3134">
-<div class="thumbnail"><a href="./posts/building_infiltration_example/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="31" data-categories="anVsaWElMkNhaXIlMjBxdWFsaXR5JTJDYnVpbGRpbmclMjBpbmZpbHRyYXRpb24=" data-listing-date-sort="1621663200000" data-listing-file-modified-sort="1789837161000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="16" data-listing-word-count-sort="3134">
+<div class="thumbnail"><a href="./posts/building_infiltration_example/index.html" class="no-external-icon">
 
 <img loading="lazy" data-src="./posts/building_infiltration_example/att2.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/building_infiltration_example/index.html" class="no-external">Building Infiltration Example</a>
+<a href="./posts/building_infiltration_example/index.html" class="no-external-icon">Building Infiltration Example</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/building_infiltration_example/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./posts/building_infiltration_example/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/building_infiltration_example/index.html" class="no-external-icon">
 <p>Single zone building infiltration of forest fire smoke.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/building_infiltration_example/index.html" class="no-external">
+<a href="./posts/building_infiltration_example/index.html" class="no-external-icon">
 <div class="listing-date">
 May 22, 2021
 </div>
@@ -1305,25 +1283,24 @@ Allan Farrell
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="32" data-categories="anVsaWElMkNjaGVtaWNhbCUyMHJlbGVhc2VzJTJDaGF6YXJkJTIwc2NyZWVuaW5nJTJDZGlzcGVyc2lvbiUyMG1vZGVsbGluZyUyQ3R1cmJ1bGVudCUyMGpldHM=" data-listing-date-sort="1618034400000" data-listing-file-modified-sort="1789866988112" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1374">
-<div class="thumbnail"><a href="./posts/turbulent_jet_example/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="32" data-categories="anVsaWElMkNjaGVtaWNhbCUyMHJlbGVhc2VzJTJDaGF6YXJkJTIwc2NyZWVuaW5nJTJDZGlzcGVyc2lvbiUyMG1vZGVsbGluZyUyQ3R1cmJ1bGVudCUyMGpldHM=" data-listing-date-sort="1618034400000" data-listing-file-modified-sort="1789866988000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1374">
+<div class="thumbnail"><a href="./posts/turbulent_jet_example/index.html" class="no-external-icon">
 
-<p class="card-img-top"><img data-src="posts/turbulent_jet_example/index_files/figure-html/cell-14-1-0dfb9ef0-987e-4c09-88c3-1c19b4216aaa.png"  class="thumbnail-image card-img"/></p>
+<p class="card-img-top"><img loading='lazy' data-src="posts/turbulent_jet_example/index_files/figure-html/cell-14-1-0dfb9ef0-987e-4c09-88c3-1c19b4216aaa.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/turbulent_jet_example/index.html" class="no-external">Turbulent Jet Example - Acetylene Leak</a>
+<a href="./posts/turbulent_jet_example/index.html" class="no-external-icon">Turbulent Jet Example - Acetylene Leak</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/turbulent_jet_example/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./posts/turbulent_jet_example/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/turbulent_jet_example/index.html" class="no-external-icon">
 <p>Estimating the explosive mass.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/turbulent_jet_example/index.html" class="no-external">
+<a href="./posts/turbulent_jet_example/index.html" class="no-external-icon">
 <div class="listing-date">
 Apr 10, 2021
 </div>
@@ -1334,25 +1311,24 @@ Allan Farrell
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="33" data-categories="anVsaWElMkNjaGVtaWNhbCUyMHJlbGVhc2VzJTJDaGF6YXJkJTIwc2NyZWVuaW5nJTJDZGlzcGVyc2lvbiUyMG1vZGVsbGluZyUyQ2V4cGxvc2l2ZSUyMG1hc3MlMkNCcml0dGVyLU1jUXVhaWQlMjBtb2RlbA==" data-listing-date-sort="1610175600000" data-listing-file-modified-sort="1790382435181" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="22" data-listing-word-count-sort="4217">
-<div class="thumbnail"><a href="./posts/vapour_cloud_explosion_example/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="33" data-categories="anVsaWElMkNjaGVtaWNhbCUyMHJlbGVhc2VzJTJDaGF6YXJkJTIwc2NyZWVuaW5nJTJDZGlzcGVyc2lvbiUyMG1vZGVsbGluZyUyQ2V4cGxvc2l2ZSUyMG1hc3MlMkNCcml0dGVyLU1jUXVhaWQlMjBtb2RlbA==" data-listing-date-sort="1610175600000" data-listing-file-modified-sort="1790382435000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="22" data-listing-word-count-sort="4217">
+<div class="thumbnail"><a href="./posts/vapour_cloud_explosion_example/index.html" class="no-external-icon">
 
-<p class="card-img-top"><img data-src="posts/vapour_cloud_explosion_example/index_files/figure-html/fig-curves-output-1.svg"  class="thumbnail-image card-img"/></p>
+<p class="card-img-top"><img loading='lazy' data-src="posts/vapour_cloud_explosion_example/index_files/figure-html/fig-curves-output-1.svg"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/vapour_cloud_explosion_example/index.html" class="no-external">VCE Example - Butane Vapour Cloud</a>
+<a href="./posts/vapour_cloud_explosion_example/index.html" class="no-external-icon">VCE Example - Butane Vapour Cloud</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/vapour_cloud_explosion_example/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./posts/vapour_cloud_explosion_example/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/vapour_cloud_explosion_example/index.html" class="no-external-icon">
 <p>Using the Baker-Strehlow-Tang model for a vapour cloud explosion.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/vapour_cloud_explosion_example/index.html" class="no-external">
+<a href="./posts/vapour_cloud_explosion_example/index.html" class="no-external-icon">
 <div class="listing-date">
 Jan 9, 2021
 </div>
@@ -1363,25 +1339,24 @@ Allan Farrell
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="34" data-categories="anVsaWElMkNkaXNwZXJzaW9uJTIwbW9kZWxsaW5nJTJDZ2F1c3NpYW4lMjBtb2RlbA==" data-listing-date-sort="1607756400000" data-listing-file-modified-sort="1790382883803" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="12" data-listing-word-count-sort="2258">
-<div class="thumbnail"><a href="./posts/worst_case_weather/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="34" data-categories="anVsaWElMkNkaXNwZXJzaW9uJTIwbW9kZWxsaW5nJTJDZ2F1c3NpYW4lMjBtb2RlbA==" data-listing-date-sort="1607756400000" data-listing-file-modified-sort="1790382883000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="12" data-listing-word-count-sort="2258">
+<div class="thumbnail"><a href="./posts/worst_case_weather/index.html" class="no-external-icon">
 
-<p class="card-img-top"><img data-src="posts/worst_case_weather/index_files/figure-html/cell-7-output-1.svg"  class="thumbnail-image card-img"/></p>
+<p class="card-img-top"><img loading='lazy' data-src="posts/worst_case_weather/index_files/figure-html/cell-7-output-1.svg"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/worst_case_weather/index.html" class="no-external">Worst Case Meterological Conditions</a>
+<a href="./posts/worst_case_weather/index.html" class="no-external-icon">Worst Case Meterological Conditions</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/worst_case_weather/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./posts/worst_case_weather/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/worst_case_weather/index.html" class="no-external-icon">
 <p>The worst case weather conditions for air dispersion modeling.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/worst_case_weather/index.html" class="no-external">
+<a href="./posts/worst_case_weather/index.html" class="no-external-icon">
 <div class="listing-date">
 Dec 12, 2020
 </div>
@@ -1392,25 +1367,24 @@ Allan Farrell
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="35" data-categories="anVsaWElMkNoYXphcmQlMjBzY3JlZW5pbmclMkNkaXNwZXJzaW9uJTIwbW9kZWxsaW5nJTJDZ2F1c3NpYW4lMjBtb2RlbA==" data-listing-date-sort="1607151600000" data-listing-file-modified-sort="1790382520849" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="18" data-listing-word-count-sort="3413">
-<div class="thumbnail"><a href="./posts/gaussian_dispersion_example/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="35" data-categories="anVsaWElMkNoYXphcmQlMjBzY3JlZW5pbmclMkNkaXNwZXJzaW9uJTIwbW9kZWxsaW5nJTJDZ2F1c3NpYW4lMjBtb2RlbA==" data-listing-date-sort="1607151600000" data-listing-file-modified-sort="1790382520000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="18" data-listing-word-count-sort="3413">
+<div class="thumbnail"><a href="./posts/gaussian_dispersion_example/index.html" class="no-external-icon">
 
 <img loading="lazy" data-src="./posts/gaussian_dispersion_example/Gaussian_Plume.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/gaussian_dispersion_example/index.html" class="no-external">Air Dispersion Example - Gaussian Dispersion Model of Stack Emissions</a>
+<a href="./posts/gaussian_dispersion_example/index.html" class="no-external-icon">Air Dispersion Example - Gaussian Dispersion Model of Stack Emissions</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/gaussian_dispersion_example/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./posts/gaussian_dispersion_example/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/gaussian_dispersion_example/index.html" class="no-external-icon">
 <p>Estimating the airborne quantity.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/gaussian_dispersion_example/index.html" class="no-external">
+<a href="./posts/gaussian_dispersion_example/index.html" class="no-external-icon">
 <div class="listing-date">
 Dec 5, 2020
 </div>
@@ -1421,25 +1395,24 @@ Allan Farrell
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="36" data-categories="anVsaWElMkNjb21wcmVzc2libGUlMjBmbG93JTJDcHJlc3N1cmUlMjByZWxpZWY=" data-listing-date-sort="1606546800000" data-listing-file-modified-sort="1789867063618" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="16" data-listing-word-count-sort="3192">
-<div class="thumbnail"><a href="./posts/sizing_a_gooseneck_example/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="36" data-categories="anVsaWElMkNjb21wcmVzc2libGUlMjBmbG93JTJDcHJlc3N1cmUlMjByZWxpZWY=" data-listing-date-sort="1606546800000" data-listing-file-modified-sort="1789867063000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="16" data-listing-word-count-sort="3192">
+<div class="thumbnail"><a href="./posts/sizing_a_gooseneck_example/index.html" class="no-external-icon">
 
-<p class="card-img-top"><img data-src="posts/sizing_a_gooseneck_example/index_files/figure-html/cell-1-1-91c76a16-77ed-42de-bff2-ff11771256db.png"  class="thumbnail-image card-img"/></p>
+<p class="card-img-top"><img loading='lazy' data-src="posts/sizing_a_gooseneck_example/index_files/figure-html/cell-1-1-91c76a16-77ed-42de-bff2-ff11771256db.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/sizing_a_gooseneck_example/index.html" class="no-external">Compressible Flow Example - Sizing a Goose Neck Vent</a>
+<a href="./posts/sizing_a_gooseneck_example/index.html" class="no-external-icon">Compressible Flow Example - Sizing a Goose Neck Vent</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/sizing_a_gooseneck_example/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./posts/sizing_a_gooseneck_example/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/sizing_a_gooseneck_example/index.html" class="no-external-icon">
 <p>Calculating the minimum diameter in incompressible, isothermal, and adiabatic flow situations.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/sizing_a_gooseneck_example/index.html" class="no-external">
+<a href="./posts/sizing_a_gooseneck_example/index.html" class="no-external-icon">
 <div class="listing-date">
 Nov 28, 2020
 </div>
@@ -1450,25 +1423,24 @@ Allan Farrell
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="37" data-categories="anVsaWElMkNjaGVtaWNhbCUyMHJlbGVhc2VzJTJDaGF6YXJkJTIwc2NyZWVuaW5n" data-listing-date-sort="1605855600000" data-listing-file-modified-sort="1789837161639" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="20" data-listing-word-count-sort="3998">
-<div class="thumbnail"><a href="./posts/butane_leak_example/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="37" data-categories="anVsaWElMkNjaGVtaWNhbCUyMHJlbGVhc2VzJTJDaGF6YXJkJTIwc2NyZWVuaW5n" data-listing-date-sort="1605855600000" data-listing-file-modified-sort="1789837161000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="20" data-listing-word-count-sort="3998">
+<div class="thumbnail"><a href="./posts/butane_leak_example/index.html" class="no-external-icon">
 
-<p class="card-img-top"><img data-src="posts/butane_leak_example/index_files/figure-html/cell-2-1-48383a9b-bfb2-4557-ab7d-ae594a1482cc.png"  class="thumbnail-image card-img"/></p>
+<p class="card-img-top"><img loading='lazy' data-src="posts/butane_leak_example/index_files/figure-html/cell-2-1-48383a9b-bfb2-4557-ab7d-ae594a1482cc.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/butane_leak_example/index.html" class="no-external">Chemical Release Screening Example - Butane leak</a>
+<a href="./posts/butane_leak_example/index.html" class="no-external-icon">Chemical Release Screening Example - Butane leak</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/butane_leak_example/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./posts/butane_leak_example/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/butane_leak_example/index.html" class="no-external-icon">
 <p>Estimating the airborne quantity.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/butane_leak_example/index.html" class="no-external">
+<a href="./posts/butane_leak_example/index.html" class="no-external-icon">
 <div class="listing-date">
 Nov 20, 2020
 </div>
@@ -1489,15 +1461,50 @@ Allan Farrell
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1576,7 +1583,8 @@ Allan Farrell
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1585,8 +1593,69 @@ Allan Farrell
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1600,6 +1669,7 @@ Allan Farrell
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1762,44 +1832,54 @@ Allan Farrell
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1897,6 +1977,9 @@ Allan Farrell
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <footer class="footer">

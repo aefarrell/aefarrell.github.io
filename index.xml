@@ -9,7 +9,7 @@
 <link>https://aefarrell.github.io/</link>
 <atom:link href="https://aefarrell.github.io/index.xml" rel="self" type="application/rss+xml"/>
 <description>A collection of notebooks about chemical engineering and analysis</description>
-<generator>quarto-1.8.27</generator>
+<generator>quarto-1.11.9</generator>
 <lastBuildDate>Sat, 19 Sep 2026 06:00:00 GMT</lastBuildDate>
 <item>
   <title>Engineering a Cup of Coffee Part Three: Boundary Conditions</title>
@@ -704,7 +704,53 @@ font-style: inherit;">*</span>Sc)</span></code></pre></div></div>
 </div>
 <p>Most of the parameters needed to define the system are calculated from what is already known for the packed bed and shot parameters, and so initializing the <code>EspressoExtract</code> is fairly easy.</p>
 <div id="ab2c5b11-88b7-4c7c-96e9-82e16eca7b2f" class="cell" data-execution_count="13">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-12" style="background: #f1f3f5;"><pre class="sourceCode julia code-annotation-code code-with-copy code-annotated"><code class="sourceCode julia"><span id="annotated-cell-12-1"><span class="kw" style="color: #003B4F;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-12" data-llms-code-original="function EspressoExtract(pb,wt; 
+                         c₁=zero(c_sat),
+                         K=q_sat/c_sat)
+    
+    R, b, ε, m, Dₛ = pb.R, pb.b, pb.ε, pb.m, pb.D
+    Q, ν = wt.Q, wt.ν
+    
+    # velocity and Reynolds number  #<1>
+    A  = π*R^2                      #<1>
+    vₛ = Q/A # superficial velocity #<1>
+    v  = vₛ/ε                       #<1>
+    Re = upreferred(vₛ*(2b)/ν)      #<1>
+    @assert unit(Re) == NoUnits     #<1>
+
+    # specfic area          #<2>
+    a  = 3/b # for a sphere #<2>
+
+    # estimating thin film mass transfer coefficient #<3>
+    Dₗ = 5Dₛ                                         #<3>
+    Sc = upreferred(ν/Dₗ)                            #<3>
+    @assert unit(Sc) == NoUnits                      #<3>
+    h = Sh(ε,Re,Sc)*Dₗ/(2b)                          #<3>
+
+    # estimating solid phase diffusion equivalent h #<4>
+    hₛ = (5K*Dₛ)/b                                  #<4>
+
+    # linear mass transfer resistances #<5>
+    hₑ = ( ((1-ε)*h)^-1 + hₛ^-1 )^-1   #<5>
+
+    # calculating initial bed state                   #<6>
+    @assert unit(K) == NoUnits                        #<6>
+    c₁, q₀ = consistency(c₁, pb.q; ustr=unit(pb.q))   #<6>
+    cₑ, qₑ = equilibrium(K, m, q₀)                    #<6>
+    if c₁ < zero(cₑ)                                  #<6>
+        c₁ = zero(cₑ)                                 #<6>
+    end                                               #<6>
+
+    if c₁ ≥ cₑ                                        #<6>
+        c₁ = cₑ                                       #<6>
+        q₁ = qₑ                                       #<6>
+    else                                              #<6>
+        q₁ = preinfusion(m, c₁, q₀)                   #<6>
+    end                                               #<6>
+
+    return EspressoExtract(pb,wt,hₑ,a,v,
+                           c₁,q₁,cₑ,qₑ,K)
+end" style="background: #f1f3f5;"><pre class="sourceCode julia code-annotation-code code-with-copy code-annotated"><code class="sourceCode julia"><span id="annotated-cell-12-1"><span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">function</span> <span class="fu" style="color: #4758AB;
@@ -1691,7 +1737,7 @@ Wilson, E. J., and C. J. Geankoplis. <span>“Liquid Mass Transfer at Very Low R
   <category>mass transfer</category>
   <guid>https://aefarrell.github.io/posts/engineering_a_cup_of_coffee_part-3/</guid>
   <pubDate>Sat, 19 Sep 2026 06:00:00 GMT</pubDate>
-  <media:content url="https://aefarrell.github.io/posts/engineering_a_cup_of_coffee_part-3/nathan-dumlao-l59fmhtprIE-unsplash.jpg" medium="image" type="image/jpeg"/>
+  <media:content url="https://aefarrell.github.io/posts/engineering_a_cup_of_coffee_part-3/nathan-dumlao-l59fmhtprIE-unsplash.jpg" medium="image" type="image/jpeg" height="144" width="144"/>
 </item>
 <item>
   <title>Adventures in Interpolating Cooling Tower Plumes</title>
@@ -1846,7 +1892,13 @@ background-color: null;
 font-style: inherit;">Interpolations</span>: linear_interpolation, Flat</span></code></pre></div></div>
 </div>
 <div id="f1268b14-de96-4f61-941a-16e5881dcbdf" class="cell" data-scrolled="true" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-3" style="background: #f1f3f5;"><pre class="sourceCode julia code-annotation-code code-with-copy code-annotated"><code class="sourceCode julia"><span id="annotated-cell-3-1">F₁ <span class="op" style="color: #5E5E5E;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-3" data-llms-code-original="F₁ = linear_interpolation(herringbone.d, herringbone.F;
+                          extrapolation_bc = Flat())
+
+F₂ = linear_interpolation(cellular.d,cellular.F;      # <1>
+                          extrapolation_bc = Flat())  # <2>
+
+Fₜ(d; t=0.5) = (1-t)*F₁(d) + t*F₂(d)                  # <3>" style="background: #f1f3f5;"><pre class="sourceCode julia code-annotation-code code-with-copy code-annotated"><code class="sourceCode julia"><span id="annotated-cell-3-1">F₁ <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
 background-color: null;
@@ -1947,7 +1999,24 @@ background-color: null;
 font-style: inherit;">Distributions</span>: LogNormal, cdf, pdf</span></code></pre></div></div>
 </div>
 <div id="c6cbe537-2573-48ff-8713-22b7b60fa89e" class="cell" data-execution_count="12">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-5" style="background: #f1f3f5;"><pre class="sourceCode julia code-annotation-code code-with-copy code-annotated"><code class="sourceCode julia"><span id="annotated-cell-5-1"><span class="kw" style="color: #003B4F;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-5" data-llms-code-original="function fit_lognormal(ds, Fs)          
+    a, b = ds[1:end-1], ds[2:end]
+    ΔF = Fs[2:end] .- Fs[1:end-1]
+
+    function log_likely(params)    # <1>
+        μ, σ = params
+        LN = LogNormal(μ,σ)
+        return -sum( ΔF .* log.( cdf(LN, b ) .- cdf(LN, a ) ) )
+    end
+
+    mids = 0.5*( log.(b) .+ log.(a) ); mids = mids[2:end] # <2>
+    μ₀ = sum( ( Fs[3:end] .- Fs[2:end-1] ) .* mids ) # <3>
+    σ₀² = sum( ( Fs[3:end] .- Fs[2:end-1] ) .* ( mids.^2) ) - μ₀^2 # <3>
+    
+    res = optimize(log_likely, [μ₀, √(σ₀²)], NelderMead()) # <4>
+    μ,σ = Optim.minimizer(res)
+    return μ, σ, res
+end" style="background: #f1f3f5;"><pre class="sourceCode julia code-annotation-code code-with-copy code-annotated"><code class="sourceCode julia"><span id="annotated-cell-5-1"><span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">function</span> <span class="fu" style="color: #4758AB;
@@ -2420,7 +2489,24 @@ font-style: inherit;">end</span></span></code></pre></div></div>
 </div>
 <p>Finally a function which fits the mixture cdf to two dataframes <code>dfa</code> and <code>dfb</code> – this could be written more generically so that any number of data sets could be included fairly easily, but I only have two so that’s good enough for now.</p>
 <div id="bf8ab56e-825d-4af2-896c-4feef21a8d95" class="cell" data-execution_count="19">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-11" style="background: #f1f3f5;"><pre class="sourceCode julia code-annotation-code code-with-copy code-annotated"><code class="sourceCode julia"><span id="annotated-cell-11-1"><span class="kw" style="color: #003B4F;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-11" data-llms-code-original="function fit_parametric_mixture(dfa, dfb;  ξa=0.5, ξb=0.5,
+                                           μ₁=μh, σ₁=σh, μ₂=μc, σ₂=σc)
+    function log_likely(params)
+        ξa, ξb, μ₁, σ₁, μ₂, σ₂ = params
+        dist1 = LogNormal(μ₁, σ₁)
+        dist2 = LogNormal(μ₂, σ₂)
+        la = log_likelihood_dataframe(dfa, MixtureModel(dist1,dist2,ξa))
+        lb = log_likelihood_dataframe(dfb, MixtureModel(dist1,dist2,ξb))
+        return -(la + lb) # <1>
+    end
+    
+    lower = zeros(6)                       # <2>
+    upper = [1.0, 1.0, Inf, Inf, Inf, Inf] # <2>
+    initial = [ξa, ξb, μ₁, σ₁, μ₂, σ₂]     # <3>
+    res = optimize(log_likely, lower, upper, initial, 
+                   Fminbox( NelderMead() )) # <4>
+    return res
+end" style="background: #f1f3f5;"><pre class="sourceCode julia code-annotation-code code-with-copy code-annotated"><code class="sourceCode julia"><span id="annotated-cell-11-1"><span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">function</span> <span class="fu" style="color: #4758AB;
@@ -8051,7 +8137,7 @@ Table&nbsp;1: Performance of the integration methods.
 </figcaption>
 <div aria-describedby="tbl-perf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output cell-output-display cell-output-markdown">
-<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<table class="cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
 <th style="text-align: right;"></th>
@@ -11812,7 +11898,6 @@ font-style: inherit;">BrownFullBasicInit</span>())</span>
 <div class="cell-output cell-output-stderr">
 <div class="ansi-escaped-output">
 <pre><span class="ansi-yellow-fg ansi-bold">┌ </span><span class="ansi-yellow-fg ansi-bold">Warning: </span>At t=0.0, dt was forced below floating point epsilon 5.0e-324, and step error estimate = NaN. Aborting. There is either an error in your model specification or the true solution is unstable (or the true solution can not be represented in the precision of Float64).
-
 <span class="ansi-yellow-fg ansi-bold">└ </span><span class="ansi-bright-black-fg">@ SciMLBase ~/.julia/packages/SciMLBase/rvXrA/src/integrator_interface.jl:623</span>
 </pre>
 </div>
@@ -12893,7 +12978,7 @@ Figure&nbsp;10: The plume height as a function of downwind distance, vent gas el
 </ol>
 <p>The actual dimensions and starting location of the plume will depend on how the zone of flow establishment is calculated, and those details are missing from the paper. I assumed the initial plume dimension <img src="https://latex.codecogs.com/png.latex?%5Cbar%7Bb%7D_%7B0%7D%20=%20%5Cfrac%7B1%7D%7B2%5Csqrt%7B2%7D%7D">, which corresponds to the plume starting with an identical width to the jet. Further I just picked a flow establishment of ~6.5 diameters, which is reasonable for a free jet. This recreates the curve really well.</p>
 <p>Putting aside basically guessing the length of the zone of flow establishment, which feels pretty sketchy, that the curve has the correct shape and reproduces figure 3 in the paper is decent validation. Adjusting the initial height simply translates the curve up and down, it doesn’t impact the result otherwise.</p>
-<div class="callout callout-style-default callout-warning callout-titled" title="Update">
+<div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -19918,7 +20003,7 @@ Figure&nbsp;1: A vessel blowdown scenario, discharging from vessel pressure (1),
 <section id="in-the-literature" class="level3 page-columns page-full">
 <h3 class="anchored" data-anchor-id="in-the-literature">In the Literature</h3>
 <p>The adiabatic model is the only simple model given in Lees,<span class="citation" data-cites="lees-1996"><sup>4</sup></span> with the recommendation to use software such as BLOWDOWN to handle more complex, multi phase, mixtures and heat transfer problems. This is also what my older copy of Perry’s gives,<span class="citation" data-cites="crowl-2008"><sup>5</sup></span> albeit with a typo.</p>
-<div class="no-row-height column-margin column-container"><div id="fn4"><p><sup>4</sup>&nbsp;Lees, <em>Loss Prevention in the Process Industries</em>, 15/44.</p></div><div id="fn5"><p><sup>5</sup>&nbsp;Crowl et al., <span>“Process Safety.”</span> 23–57.</p></div></div><div class="callout callout-style-default callout-note callout-titled">
+<div class="no-row-height column-margin column-container"><div id="fn4"><p><sup>4</sup>&nbsp;Lees, <em>Loss Prevention in the Process Industries</em>, 15/44.</p></div><div id="fn5"><p><sup>5</sup>&nbsp;<span class="nocase">Crowl et al.</span>, <span>“Process Safety.”</span> 23–57.</p></div></div><div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -21466,7 +21551,7 @@ Botros, Kamal K., and Thomas Van Hardeveld. <em>Pipeline Pumping and Compression
 Campbell, John M. <em>Gas Conditioning and Processing</em>. Vol. 2. Tulsa, OK: John M. Campbell &amp; Co, 1992.
 </div>
 <div id="ref-crowl-2008" class="csl-entry">
-Crowl, Daniel A., Lawrence G. Britton, Walter L. Frank, Stanley Grossel, Dennis Hendershot, W. G. High, Robert W. Johnson, et al. <span>“Process Safety.”</span> In <em>Perry’s Chemical Engineers’ Handbook</em>, edited by Don W. Green, 8th ed. New York: McGraw Hill, 2008.
+<span class="nocase">Crowl, Daniel A., Lawrence G. Britton, Walter L. Frank, Stanley Grossel, Dennis Hendershot, W. G. High, Robert W. Johnson, et al.</span> <span>“Process Safety.”</span> In <em>Perry’s Chemical Engineers’ Handbook</em>, edited by Don W. Green, 8th ed. New York: McGraw Hill, 2008.
 </div>
 <div id="ref-engineers-2025" class="csl-entry">
 Engineers Edge. <span>“Blowdown Time in Unsteady Gas Flow Calculator and Equation,”</span> 2025. <a href="https://www.engineersedge.com/calculators/blowdown_time_in_unsteady_gas_16011.htm">https://www.engineersedge.com/calculators/blowdown_time_in_unsteady_gas_16011.htm</a>.
@@ -21935,7 +22020,7 @@ Figure&nbsp;2: The isentropic expansion factor for ethane at 400K, calculated fo
 <section id="solving-the-choked-flow-energy-balance" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="solving-the-choked-flow-energy-balance">Solving the Choked Flow Energy Balance</h2>
 <p>Another approach, and one I have seen more often in older references, is to perform an energy balance over the isentropic path and, assuming the flow is choked, solve for sonic velocity in the nozzle.<span class="citation" data-cites="crowl-2008 gmehling-2012"><sup>12</sup></span> Consider an energy balance starting at the stagnation point, (1), and following an isentropic path to immediately after the throat of the nozzle (t).</p>
-<div class="no-row-height column-margin column-container"><div id="fn12"><p><sup>12</sup>&nbsp;Crowl et al., <span>“Process Safety.”</span> 23–55; Gmehling et al., <em>Chemical Thermodynamics for Process Simulation</em>, 603.</p></div></div><p><img src="https://latex.codecogs.com/png.latex?%20h_1%20=%20h_t%20+%20%5Cfrac%7B1%7D%7B2%7D%20c_t%5E2%20"></p>
+<div class="no-row-height column-margin column-container"><div id="fn12"><p><sup>12</sup>&nbsp;<span class="nocase">Crowl et al.</span>, <span>“Process Safety.”</span> 23–55; Gmehling et al., <em>Chemical Thermodynamics for Process Simulation</em>, 603.</p></div></div><p><img src="https://latex.codecogs.com/png.latex?%20h_1%20=%20h_t%20+%20%5Cfrac%7B1%7D%7B2%7D%20c_t%5E2%20"></p>
 <p>Where <img src="https://latex.codecogs.com/png.latex?c_t"> is the speed of sound at the nozzle, a function of <img src="https://latex.codecogs.com/png.latex?P_t"> and <img src="https://latex.codecogs.com/png.latex?T_t">. The procedure is then to solve the system of equations given by the energy balance and the entropy balance, <img src="https://latex.codecogs.com/png.latex?s_1%20=%20s_t">, for <img src="https://latex.codecogs.com/png.latex?P_t"> and <img src="https://latex.codecogs.com/png.latex?T_t">, then the theoretical mass flux is given by</p>
 <p><img src="https://latex.codecogs.com/png.latex?%20G_t%20=%20%5Crho_t%20c_t%20"></p>
 <p>There are a few ways this could be done, a straight-forward way is to divide the problem into two: 1. Define the isentropic path, i.e.&nbsp;find the isentropic temperature for a given pressure <em>P</em> 2. Use the energy balance to solve for the pressure, following the isentropic path.</p>
@@ -22508,7 +22593,7 @@ API. <em>Standard 520, Sizing, Selection, and Installation of Pressure-Relieving
 Chemical Process Safety, Center for. <em>Guidelines for Pressure Relief and Effluent Handling Systems</em>. Hoboken, NJ: John Wiley &amp; Sons, 2017.
 </div>
 <div id="ref-crowl-2008" class="csl-entry">
-Crowl, Daniel A., Lawrence G. Britton, Walter L. Frank, Stanley Grossel, Dennis Hendershot, W. G. High, Robert W. Johnson, et al. <span>“Process Safety.”</span> In <em>Perry’s Chemical Engineers’ Handbook</em>, edited by Don W. Green. New York: McGraw Hill, 2008.
+<span class="nocase">Crowl, Daniel A., Lawrence G. Britton, Walter L. Frank, Stanley Grossel, Dennis Hendershot, W. G. High, Robert W. Johnson, et al.</span> <span>“Process Safety.”</span> In <em>Perry’s Chemical Engineers’ Handbook</em>, edited by Don W. Green. New York: McGraw Hill, 2008.
 </div>
 <div id="ref-gmehling-2012" class="csl-entry">
 Gmehling, Jürgen, Bärbel Kolbe, Michael Kleiber, and Jürgen Rary. <em>Chemical Thermodynamics for Process Simulation</em>. Weinheim, DE: Wiley-VCH Verlag &amp; Co., 2012.
@@ -23473,7 +23558,7 @@ Ryberg, Morten W., Alexis Laurent, and Michael Hauschild. <span>“Mapping of Gl
   <category>plastic</category>
   <guid>https://aefarrell.github.io/posts/plastics-recycling-microplastics/</guid>
   <pubDate>Sun, 14 Jul 2024 06:00:00 GMT</pubDate>
-  <media:content url="https://aefarrell.github.io/posts/plastics-recycling-microplastics/thumbnail.jpg" medium="image" type="image/jpeg"/>
+  <media:content url="https://aefarrell.github.io/posts/plastics-recycling-microplastics/thumbnail.jpg" medium="image" type="image/jpeg" height="108" width="144"/>
 </item>
 <item>
   <title>Engineering a Cup of Coffee Part Two: Espresso</title>
@@ -23561,7 +23646,7 @@ Figure&nbsp;2: Mass transfer in the thin slice of the column.
 <li>The bed is initially full of water, but that water has no coffee extracted into it.</li>
 <li>The bed is initially full of water, and that water is in equilibrium with the coffee grounds <del>(e.g.&nbsp;fully saturated)</del>.</li>
 </ol>
-<div class="callout callout-style-default callout-important callout-titled" title="Update (August 28, 2026)">
+<div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -28578,8 +28663,8 @@ Vaca Guerra, Mauricio, Yogesh M. Harshe, Lennart Fries, James Payan Lozada, Aito
 <section id="the-climate-impacts-of-fugitive-hydrogen" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="the-climate-impacts-of-fugitive-hydrogen">The climate impacts of fugitive hydrogen</h2>
 <p>Hydrogen is not, itself, a <a href="https://en.wikipedia.org/wiki/Greenhouse_gas">greenhouse gas</a>, in the sense that hydrogen does not significantly absorb infrared radiation. However hydrogen does have a significant global warming potential. Hydrogen influences chemical processes in the atmosphere that impact other greenhouse gases. In particular hydrogen preferentially reacts with oxidants in the air, oxidants that would otherwise be available to oxidize methane, leading to methane having a longer lifetime in the atmosphere. It also increases tropospheric ozone, both an important actor in ground-level pollution and a greenhouse gas.<span class="citation" data-cites="sand-2023"><sup>1</sup></span> There has been increased recognition of this in the literature<span class="citation" data-cites="dutta-2023 bertagni-2023 ocko-2022">,<sup>2</sup></span> as there are growing plans to transition many sectors of the economy to hydrogen. But this concern has not, as of yet, lead to hydrogen being listed on the standard tables of greenhouse gases used for emissions reporting, national inventories, and, importantly, “carbon tax” programs.<sup>3</sup> As a consequence I haven’t seen a lot of effort, from industry, to quantify the climate impact of switching to hydrogen due to those fugitive emissions. Typical modeling of a hydrogen transition project (i.e.&nbsp;transitioning from natural gas to hydrogen as a fuel source for combustion) focuses on the combustion products and, if there is any attention paid to fugitive emissions, it is to claim that fugitive emissions will “disappear” as hydrogen “is not a greenhouse gas”.</p>
-<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;Sand et al., <span>“A Multi-Model Assessment of the Global Warming Potential of Hydrogen,”</span> 2.</p></div><div id="fn2"><p><sup>2</sup>&nbsp;Dutta et al., <span>“The Role of Fugitive Hydrogen Emissions in Selecting Hydrogen Carriers”</span>; Bertagni et al., <span>“Risk of the Hydrogen Economy for Atmospheric Methane”</span>; Ocko and Hamburg, <span>“Climate Consequences of Hydrogen Emissions”</span>.</p></div><div id="fn3"><p><sup>3</sup>&nbsp;Hydrogen is not listed on the most recent IPCC table of greenhouse gases, <span class="citation" data-cites="smith-2021">Smith et al., <span>“The Earth’s Energy Budget, Climate Feedbacks, and Climate Sensitivity Supplementary Material”</span></span>, Table 7.SM.7.</p>
-<p>Hydrogen is also not listed in Schedule 1 of the <em>Technology Innovation and Emissions Reduction Regulation</em>, <a href="https://open.alberta.ca/publications/2019_133">AR 133/2019</a>, which is the industrial “carbon tax” in Alberta.</p></div><div id="fn4"><p><sup>4</sup>&nbsp;Hydrogen GWP100 from <span class="citation" data-cites="sand-2023">Sand et al., <span>“A Multi-Model Assessment of the Global Warming Potential of Hydrogen”</span></span> page 5. Methane GWP100 is that for fossil fuel derived methane from <span class="citation" data-cites="forster-2023">Forster et al., <span>“The Earth’s Energy Budget, Climate Feedbacks, and Climate Sensitivity”</span></span> page 1017.</p></div></div><p>Taking the broader view of hydrogen’s impact on atmospheric chemistry, it has a GWP100 of 11.6 as compared to the methane’s GWP100 of 29.8<sup>4</sup> and so, assuming similar leak rates, one would expect that a transition from natural gas (primarily methane) to hydrogen would lead to a reduction in overall climate impact. Though this is also another point towards <a href="../../posts/hydrogen_blending/#greenhouse-gas-emissions">hydrogen not actually being a zero emissions fuel</a>.</p>
+<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;Sand et al., <span>“A Multi-Model Assessment of the Global Warming Potential of Hydrogen,”</span> 2.</p></div><div id="fn2"><p><sup>2</sup>&nbsp;Dutta et al., <span>“The Role of Fugitive Hydrogen Emissions in Selecting Hydrogen Carriers”</span>; Bertagni et al., <span>“Risk of the Hydrogen Economy for Atmospheric Methane”</span>; Ocko and Hamburg, <span>“Climate Consequences of Hydrogen Emissions”</span>.</p></div><div id="fn3"><p><sup>3</sup>&nbsp;Hydrogen is not listed on the most recent IPCC table of greenhouse gases, <span class="citation" data-cites="smith-2021"><span class="nocase">Smith et al.</span>, <span>“The Earth’s Energy Budget, Climate Feedbacks, and Climate Sensitivity Supplementary Material”</span></span>, Table 7.SM.7.</p>
+<p>Hydrogen is also not listed in Schedule 1 of the <em>Technology Innovation and Emissions Reduction Regulation</em>, <a href="https://open.alberta.ca/publications/2019_133">AR 133/2019</a>, which is the industrial “carbon tax” in Alberta.</p></div><div id="fn4"><p><sup>4</sup>&nbsp;Hydrogen GWP100 from <span class="citation" data-cites="sand-2023">Sand et al., <span>“A Multi-Model Assessment of the Global Warming Potential of Hydrogen”</span></span> page 5. Methane GWP100 is that for fossil fuel derived methane from <span class="citation" data-cites="forster-2023"><span class="nocase">Forster et al.</span>, <span>“The Earth’s Energy Budget, Climate Feedbacks, and Climate Sensitivity”</span></span> page 1017.</p></div></div><p>Taking the broader view of hydrogen’s impact on atmospheric chemistry, it has a GWP100 of 11.6 as compared to the methane’s GWP100 of 29.8<sup>4</sup> and so, assuming similar leak rates, one would expect that a transition from natural gas (primarily methane) to hydrogen would lead to a reduction in overall climate impact. Though this is also another point towards <a href="../../posts/hydrogen_blending/#greenhouse-gas-emissions">hydrogen not actually being a zero emissions fuel</a>.</p>
 </section>
 <section id="a-first-look-at-estimating-leak-rates" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="a-first-look-at-estimating-leak-rates">A first look at estimating leak rates</h2>
@@ -29327,7 +29412,7 @@ Dutta, Indranil, Rajesh Kumar Parsapur, Sudipta Chatterjee, Amol M. Hengne, Davi
 <em>Emission Factors and Reference Values</em> (version 1.1). Gatineau, QC: Environment; Climate Change Canada, 2023. <a href="https://publications.gc.ca/collections/collection_2023/eccc/En84-294-2023-eng.pdf">https://publications.gc.ca/collections/collection_2023/eccc/En84-294-2023-eng.pdf</a>.
 </div>
 <div id="ref-forster-2023" class="csl-entry">
-Forster, Piers, Trude Storelvmo, Kyle Armour, William Collins, Jean-Louis Dufresne, David Frame, Daniel J. Lunt, et al. <span>“The Earth’s Energy Budget, Climate Feedbacks, and Climate Sensitivity.”</span> In <em>Climate Change 2021: The Physical Science Basis. Contribution of Working Group i to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change</em>, edited by Valérie Masson-Delmonte, Panmao Zhai, Anna Pirani, Sarah L. Connors, Clotilde Péan, Yang Chen, Leah Goldfarb, et al., 923–1054. Cambridge: Cambridge University Press, 2023.
+<span class="nocase">Forster, Piers, Trude Storelvmo, Kyle Armour, William Collins, Jean-Louis Dufresne, David Frame, Daniel J. Lunt, et al.</span> <span>“The Earth’s Energy Budget, Climate Feedbacks, and Climate Sensitivity.”</span> In <em>Climate Change 2021: The Physical Science Basis. Contribution of Working Group i to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change</em>, <span class="nocase">edited by Valérie Masson-Delmonte, Panmao Zhai, Anna Pirani, Sarah L. Connors, Clotilde Péan, Yang Chen, Leah Goldfarb, et al.</span>, 923–1054. Cambridge: Cambridge University Press, 2023.
 </div>
 <div id="ref-frazer-nash-2022" class="csl-entry">
 Frazer-Nash Consultancy. <span>“Fugitive Hydrogen Emissions in a Future Hydrogen Economy.”</span> London, UK: UK Department for Business, Energy,; Industrial Strategy, 2022. <a href="https://www.gov.uk/government/publications/fugitive-hydrogen-emissions-in-a-future-hydrogen-economy/">https://www.gov.uk/government/publications/fugitive-hydrogen-emissions-in-a-future-hydrogen-economy/</a>.
@@ -29336,7 +29421,7 @@ Frazer-Nash Consultancy. <span>“Fugitive Hydrogen Emissions in a Future Hydrog
 GPSA. <em>Engineering Data Book</em>. 13th ed. Tulsa, OK: Gas Processors Suppliers Association, 2012.
 </div>
 <div id="ref-ar6" class="csl-entry">
-Masson-Delmonte, Valérie, Panmao Zhai, Anna Pirani, Sarah L. Connors, Clotilde Péan, Yang Chen, Leah Goldfarb, et al., eds. <em>Climate Change 2021: The Physical Science Basis. Contribution of Working Group i to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change</em>. Cambridge: Cambridge University Press, 2023.
+<span class="nocase">Masson-Delmonte, Valérie, Panmao Zhai, Anna Pirani, Sarah L. Connors, Clotilde Péan, Yang Chen, Leah Goldfarb, et al., eds.</span> <em>Climate Change 2021: The Physical Science Basis. Contribution of Working Group i to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change</em>. Cambridge: Cambridge University Press, 2023.
 </div>
 <div id="ref-mejia-2020" class="csl-entry">
 Mejia, Alejandra Hormaza, Jacob Brouwer, and Michael Mac Kinnon. <span>“Hydrogen Leaks at the Same Rate as Natural Gas in Typical Low-Pressure Gas Infrastructure.”</span> <em>International Journal of Hydrogen Energy</em> 45, no. 15 (2020): 8810–25. <a href="https://doi.org/10.1016/j.ijhydene.2019.12.159">https://doi.org/10.1016/j.ijhydene.2019.12.159</a>.
@@ -29351,7 +29436,7 @@ Sand, Maria, Ragnhild Bieltvedt Skeie, Marit Sandstad, Srinath Krishnan, Gunnar 
 Schefer, R. W., W. G. Houf, C. San Marchi, W. P. Chernicoff, and L. Englom. <span>“Characterization of Leaks from Compressed Hydrogen Dispensing Systems and Related Components.”</span> <em>International Journal of Hydrogen Energy</em> 31, no. 9 (2006): 1247–60. <a href="https://doi.org/10.1016/j.ijhydene.2005.09.003">https://doi.org/10.1016/j.ijhydene.2005.09.003</a>.
 </div>
 <div id="ref-smith-2021" class="csl-entry">
-Smith, Chris, Zebedee R. J. Nicholls, Kyle Armour, William Collins, Piers Forster, Malte Meinshausen, Matthew D. Palmer, et al. <span>“The Earth’s Energy Budget, Climate Feedbacks, and Climate Sensitivity Supplementary Material.”</span> In <em>Climate Change 2021: The Physical Science Basis. Contribution of Working Group i to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change</em>, edited by Valérie Masson-Delmonte, Panmao Zhai, Anna Pirani, Sarah L. Connors, Clotilde Péan, Yang Chen, Leah Goldfarb, et al. Cambridge: Cambridge University Press, 2023.
+<span class="nocase">Smith, Chris, Zebedee R. J. Nicholls, Kyle Armour, William Collins, Piers Forster, Malte Meinshausen, Matthew D. Palmer, et al.</span> <span>“The Earth’s Energy Budget, Climate Feedbacks, and Climate Sensitivity Supplementary Material.”</span> In <em>Climate Change 2021: The Physical Science Basis. Contribution of Working Group i to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change</em>, <span class="nocase">edited by Valérie Masson-Delmonte, Panmao Zhai, Anna Pirani, Sarah L. Connors, Clotilde Péan, Yang Chen, Leah Goldfarb, et al.</span> Cambridge: Cambridge University Press, 2023.
 </div>
 <div id="ref-swain-1992" class="csl-entry">
 Swain, M. R., and M. N. Swain. <span>“A Comparison of <img src="https://latex.codecogs.com/png.latex?H_2">, <img src="https://latex.codecogs.com/png.latex?CH_4"> and <img src="https://latex.codecogs.com/png.latex?C_3%20H_8"> Fuel Leakage in Residential Settings.”</span> <em>International Journal of Hydrogen Energy</em> 17, no. 10 (1992). <a href="https://doi.org/10.1016/0360-3199(92)90025-R">https://doi.org/10.1016/0360-3199(92)90025-R</a>.
